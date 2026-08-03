@@ -1,4 +1,4 @@
 class MySizes{
-  double sizedBoxBTF=15;
+ static final double sizedBoxBTF=15;
 
 }

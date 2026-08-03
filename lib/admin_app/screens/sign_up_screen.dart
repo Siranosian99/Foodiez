@@ -16,9 +16,9 @@ class AdminCreate extends StatefulWidget {
 }
 
 class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
-  FirebaseCall _call=FirebaseCall();
+  final FirebaseCall _call=FirebaseCall();
   TextEditingController emailController = TextEditingController();
-  TextEditingController passwController = TextEditingController();
+  TextEditingController passController = TextEditingController();
   void login(){
     replaceWith(RouteNames.adminLogin);
   }
@@ -26,13 +26,13 @@ class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:AppBar(
-        title:Text(MyTexts().adminCreate),
+        title:Text(MyTexts.adminCreate),
       ),
       body: Padding(
         padding: const EdgeInsets.all(10),
         child: Column(
           children: [
-            SizedBox(height: MySizes().sizedBoxBTF),
+            SizedBox(height: MySizes.sizedBoxBTF),
             LoginTextformField(
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -44,11 +44,11 @@ class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
                 }
                 return null;
               },
-              labelText: MyTexts().enterEmail,
+              labelText: MyTexts.enterEmail,
               controller: emailController,
               ktype: TextInputType.emailAddress,
             ),
-            SizedBox(height: MySizes().sizedBoxBTF),
+            SizedBox(height: MySizes.sizedBoxBTF),
             LoginTextformField(
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -58,19 +58,24 @@ class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
                 }
                 return null;
               },
-              labelText: MyTexts().enterPassword,
-              controller: passwController,
+              labelText: MyTexts.enterPassword,
+              controller: passController,
               ktype: TextInputType.visiblePassword,
               obscureText: true,
             ),
-            SizedBox(height: MySizes().sizedBoxBTF),
-            LoginButton(Btext: "Sign Up", onPressed:()=>_call.createAdminAccount(emailController.text,passwController.text)),
+            SizedBox(height: MySizes.sizedBoxBTF),
+            LoginButton(Btext: "Sign Up", onPressed:()=>_call.createAdminAccount(emailController.text,passController.text)),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(MyTexts().haveAccount),
-                SignupButton(onPressed:login, childs: "Login")
+                Text(MyTexts.haveAccount),
+                SignupButton(onPressed:login, childs: "Login", style: TextStyle(
+                  color: Colors.blue,
+                  decoration: TextDecoration.underline,
+                  decorationThickness: 2,
+                  fontSize: 16,
+                ),)
               ],
             ),
           ],

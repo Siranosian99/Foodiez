@@ -5,6 +5,8 @@ import 'package:foodiez/constants/my_texts.dart';
 import 'package:intl/intl.dart';
 
 class PrevoiusOrders extends StatefulWidget {
+  const PrevoiusOrders({super.key});
+
   @override
   _PrevoiusOrdersState createState() => _PrevoiusOrdersState();
 }
@@ -64,7 +66,7 @@ class _PrevoiusOrdersState extends State<PrevoiusOrders> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(MyTexts().ordersHistory),
+        title: Text(MyTexts.ordersHistory),
       ),
       body: isLoading
           ? Center(child: CircularProgressIndicator())

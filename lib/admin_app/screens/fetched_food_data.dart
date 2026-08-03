@@ -17,7 +17,7 @@ class _FetchedCatagoriesState extends State<FetchedCatagories> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:AppBar(
-        title:Text(MyTexts().foodData),
+        title:Text(MyTexts.foodData),
         actions: [IconButton(onPressed: (){
           _showAddCatagoriesDialog("3", context);
         }, icon: FaIcon(FontAwesomeIcons.solidPlusSquare))],

@@ -45,7 +45,7 @@ class CheckhoutContainer extends StatelessWidget {
             onPressed: () {
               provider.foodItems.isEmpty ? ScaffoldMessenger.of(context).showSnackBar(
                  SnackBar(
-                    content: Text(MyTexts().emptyCart),
+                    content: Text(MyTexts.emptyCart),
                     duration: Duration(seconds:5),
                   )):Navigator.pushNamed(
                 context,
@@ -53,7 +53,7 @@ class CheckhoutContainer extends StatelessWidget {
               );
             },
             child: Text(
-              MyTexts().proceedCheckout,
+              MyTexts.proceedCheckout,
               style: TextStyle(fontSize: 18,color:Colors.white),
             ),
             style: ElevatedButton.styleFrom(

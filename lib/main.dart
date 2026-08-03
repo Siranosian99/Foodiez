@@ -55,7 +55,7 @@ class Foodiez extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: OrderScreen(),
+      home: LoginSignup(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }

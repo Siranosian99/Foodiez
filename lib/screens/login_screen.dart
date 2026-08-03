@@ -11,20 +11,25 @@ import 'package:foodiez/widgets/signup_button.dart';
 import '../constants/route_names.dart';
 import '../widgets/login_textForm_field.dart';
 
-class LoginSignup extends StatelessWidget {
-   LoginSignup({super.key});
+class LoginSignup extends StatefulWidget {
+   const LoginSignup({super.key});
 
+  @override
+  State<LoginSignup> createState() => _LoginSignupState();
+}
+
+class _LoginSignupState extends State<LoginSignup> {
   bool check = (FirebaseAuth.instance.currentUser != null) && (FirebaseAuth.instance.currentUser!.emailVerified);
 
   @override
   Widget build(BuildContext context) {
-    final _formKey = GlobalKey<FormState>();
+    final formKey = GlobalKey<FormState>();
     TextEditingController emailController = TextEditingController();
-    TextEditingController passwController = TextEditingController();
+    TextEditingController passController = TextEditingController();
     TextEditingController phoneController = TextEditingController();
     void clearTxtFields(){
       emailController.clear();
-      passwController.clear();
+      passController.clear();
       phoneController.clear();
     }
     return Scaffold(
@@ -32,16 +37,10 @@ class LoginSignup extends StatelessWidget {
         backgroundColor:Colors.amber,
         centerTitle: true,
         title:
-            check ? Text(MyTexts().chooseCategory) : Text(MyTexts().loginTitle),
-        actions: [
-          TextButton(onPressed: (){
-            Navigator.pushNamed(context, RouteNames.resetPassword);
-
-          }, child: Text("Reset Password",style:TextStyle(color:Colors.black),)),
-        ],
+            check ? Text(MyTexts.chooseCategory) : Text(MyTexts.loginTitle),
       ),
       body: Form(
-        key: _formKey,
+        key: formKey,
         child: OfflineBuilder(
           connectivityBuilder: (
             BuildContext context,
@@ -54,118 +53,114 @@ class LoginSignup extends StatelessWidget {
             return connected
                 ? check
                     ? const Catagories()
-                    : Column(
-                        children: [
-                          SizedBox(height: MySizes().sizedBoxBTF),
-                          LoginTextformField(
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return "Email is required";
-                              } else if (!RegExp(
-                                      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                                  .hasMatch(value)) {
-                                return "Enter a valid email";
-                              }
-                              return null;
-                            },
-                            labelText: MyTexts().enterEmail,
-                            controller: emailController,
-                            ktype: TextInputType.emailAddress,
-                          ),
-                          SizedBox(height: MySizes().sizedBoxBTF),
-                          LoginTextformField(
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return "Password is required";
-                              } else if (value.length < 6) {
-                                return "Password must be at least 6 characters";
-                              }
-                              return null;
-                            },
-                            labelText: MyTexts().enterPassword,
-                            controller: passwController,
-                            ktype: TextInputType.visiblePassword,
-                            obscureText: true,
-                          ),
-                          SizedBox(height: MySizes().sizedBoxBTF),
-                          LoginTextformField(
-                            validator: (value) {
-                              // Regex to validate phone number
-                              if (value == null || value.isEmpty) {
-                                return "Phone number is required";
-                              } else if (!RegExp(r'^\+?[0-9]{10,15}$')
-                                  .hasMatch(value)) {
-                                return "Enter a valid phone number";
-                              }
-                              return null;
-                            },
-                            labelText: MyTexts().enterphone,
-                            controller: phoneController,
-                            ktype: TextInputType.phone,
-                          ),
-                          SizedBox(height: MySizes().sizedBoxBTF),
-                          LoginButton(
-                            Btext: MyTexts().loginButtonTxt,
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                FirebaseCall().loginAccount(
-                                  emailController.text,
-                                  passwController.text,
-                                  context,
-                                );
-                              }
-
-                              // FirebaseCall().verifyOTP(phoneController.text,phoneController.text, "111111");
-                              // await FirebaseAuth.instance.verifyPhoneNumber(
-                              //   phoneNumber:phoneController.text,
-                              //   verificationCompleted: (PhoneAuthCredential credential) {},
-                              //   verificationFailed: (FirebaseAuthException e) {},
-                              //   codeSent: (String verificationId, int? resendToken) {},
-                              //   codeAutoRetrievalTimeout: (String verificationId) {},
-                              // );
-                            },
-                          ),
-                          // TextButton(
-                          //   onPressed: () {
-                          //     // Your action
-                          //   },
-                          //   style: TextButton.styleFrom(
-                          //     backgroundColor: Colors
-                          //         .transparent, // Make sure the background is transparent
-                          //   ),
-                          //   child: Text(
-                          //     MyTexts().resetPassword,
-                          //     style: const TextStyle(
-                          //       color: Colors.blue,
-                          //       // Text color
-                          //       decoration: TextDecoration.underline,
-                          //       // Underline the text
-                          //       decorationColor: Colors.blue,
-                          //       // Set underline color if needed
-                          //       decorationThickness:
-                          //           2.0, // Optional: control underline thickness
-                          //     ),
-                          //   ),
-                          // ), // resetButton
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(MyTexts().dontHaveAccount),
-                              SignupButton(
-                                onPressed: () {
-                                  Navigator.pushReplacementNamed(
+                    : Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: Column(
+                          children: [
+                            SizedBox(height: MySizes.sizedBoxBTF),
+                            LoginTextformField(
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "Email is required";
+                                } else if (!RegExp(
+                                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                                    .hasMatch(value)) {
+                                  return "Enter a valid email";
+                                }
+                                return null;
+                              },
+                              labelText: MyTexts.enterEmail,
+                              controller: emailController,
+                              ktype: TextInputType.emailAddress,
+                            ),
+                            SizedBox(height: MySizes.sizedBoxBTF),
+                            LoginTextformField(
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "Password is required";
+                                } else if (value.length < 6) {
+                                  return "Password must be at least 6 characters";
+                                }
+                                return null;
+                              },
+                              labelText: MyTexts.enterPassword,
+                              controller: passController,
+                              ktype: TextInputType.visiblePassword,
+                              obscureText: true,
+                            ),
+                            SizedBox(height: MySizes.sizedBoxBTF),
+                            LoginTextformField(
+                              validator: (value) {
+                                // Regex to validate phone number
+                                if (value == null || value.isEmpty) {
+                                  return "Phone number is required";
+                                } else if (!RegExp(r'^\+?[0-9]{10,15}$')
+                                    .hasMatch(value)) {
+                                  return "Enter a valid phone number";
+                                }
+                                return null;
+                              },
+                              labelText: MyTexts.enterphone,
+                              controller: phoneController,
+                              ktype: TextInputType.phone,
+                            ),
+                            SizedBox(height: MySizes.sizedBoxBTF),
+                            LoginButton(
+                              Btext: MyTexts.loginButtonTxt,
+                              onPressed: () {
+                                if (formKey.currentState!.validate()) {
+                                  FirebaseCall().loginAccount(
+                                    emailController.text,
+                                    passController.text,
                                     context,
-                                    RouteNames.signUp,
                                   );
-                                  clearTxtFields();
-                                },
-                                childs: MyTexts().signUpButtonTxt,
-                              ),
-                            ],
-                          ),
-                        ],
-                      )
+                                }
+
+                                // FirebaseCall().verifyOTP(phoneController.text,phoneController.text, "111111");
+                                // await FirebaseAuth.instance.verifyPhoneNumber(
+                                //   phoneNumber:phoneController.text,
+                                //   verificationCompleted: (PhoneAuthCredential credential) {},
+                                //   verificationFailed: (FirebaseAuthException e) {},
+                                //   codeSent: (String verificationId, int? resendToken) {},
+                                //   codeAutoRetrievalTimeout: (String verificationId) {},
+                                // );
+                              },
+                            ),
+
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(MyTexts.dontHaveAccount),
+                                SignupButton(
+                                  onPressed: () {
+                                    Navigator.pushReplacementNamed(
+                                      context,
+                                      RouteNames.signUp,
+                                    );
+                                    clearTxtFields();
+                                  },
+                                  childs: MyTexts.signUpButtonTxt, style: TextStyle(
+                                  color: Colors.blue,
+                                  decoration: TextDecoration.underline,
+                                  decorationThickness: 2,
+                                  fontSize: 16,
+                                ),
+                                ),
+                              ],
+                            ),
+                            TextButton(onPressed: (){
+                              Navigator.pushNamed(context, RouteNames.resetPassword);
+
+                            }, child: Text(MyTexts.resetPassword,    style: TextStyle(
+                              color: Colors.blue,
+                              decoration: TextDecoration.underline,
+                              decorationThickness: 2,
+                              fontSize: 16,
+                            ),)),
+                          ],
+                        ),
+                    )
                 : Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -175,7 +170,7 @@ class LoginSignup extends StatelessWidget {
                           scale: 3,
                         ), // Path to the image
                         Text(
-                          MyTexts().noWifi,
+                          MyTexts.noWifi,
                           style: TextStyle(
                             fontFamily: 'ComicSans',
                             // Use a cartoonish font
@@ -187,7 +182,7 @@ class LoginSignup extends StatelessWidget {
                             shadows: [
                               Shadow(
                                 blurRadius: 5.0, // Soft blur effect
-                                color: Colors.black.withOpacity(0.5),
+                                color: Colors.black.withValues(alpha: 0.5),
                                 offset: Offset(3.0, 3.0), // Shadow offset
                               ),
                             ],

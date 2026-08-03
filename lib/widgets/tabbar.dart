@@ -1,4 +1,3 @@
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodiez/constants/my_texts.dart';
@@ -34,20 +33,20 @@ class MyDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: Icon(Icons.settings),
-            title: Text(MyTexts().settings),
+            title: Text(MyTexts.settings),
             onTap: () {
             },
           ),
           ListTile(
             leading: Icon(Icons.history),
-            title: Text(MyTexts().previousOrder),
+            title: Text(MyTexts.previousOrder),
             onTap: () {
               Navigator.pushNamed(context, RouteNames.prevoiusOrder);
             },
           ),
           ListTile(
             leading: FaIcon(FontAwesomeIcons.signOut),
-            title: Text(MyTexts().signOut),
+            title: Text(MyTexts.signOut),
             onTap: () {
              call.signOut(context);
             },
