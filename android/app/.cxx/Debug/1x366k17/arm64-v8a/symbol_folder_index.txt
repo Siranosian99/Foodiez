@@ -1,0 +1,1 @@
+C:\projects\foodiez\build\app\intermediates\cxx\Debug\1x366k17\obj\arm64-v8a

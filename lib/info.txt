@@ -1,0 +1,25 @@
+In your code,
+there is no logic to receive and display notifications on the device.
+Your sendNotification method only sends the notification using Firebase Cloud Messaging (FCM).
+However, for the message to be received and displayed,
+you need to handle it in your Flutter app using firebase_messaging and flutter_local_notifications.
+
+
+
+// void listenForRealTimeData() {
+  //   // Reference to the Firebase node
+  //   DatabaseReference dbRef = FirebaseDatabase.instance.ref('Request');
+  //
+  //   // Listen for changes in the orders node
+  //   dbRef.onValue.listen((event) {
+  //     // Get the data snapshot
+  //     DataSnapshot snapshot = event.snapshot;
+  //
+  //
+  //     if (snapshot.exists) {
+  //       print("Real-Time Data: ${snapshot.value}");
+  //     } else {
+  //       print("No data available");
+  //     }
+  //   });
+  // }

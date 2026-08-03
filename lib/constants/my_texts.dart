@@ -1,0 +1,35 @@
+class MyTexts {
+  String loginTitle = "Login To Order";
+  String signUp="Create Your Account";
+  String enterUname="Enter Your UserName";
+  String enterEmail = "Enter Your Email";
+  String resetPassword = "Reset your password";
+  String enterPassword = "Your Password";
+  String loginButtonTxt = "Login";
+  String enterphone = "Enter Phone Number";
+  String signUpButtonTxt = "Sign Up";
+  String forgetPass = "Forget Password";
+  String dontHaveAccount = "Do you Havn't an Account?";
+  String haveAccount = "Do you Have an Account?";
+  String noWifi = "No Internet";
+  String burger = "Burgers";
+  String previousOrder="Previous Orders";
+  String settings="Settings";
+  String signOut="Sign Out";
+  String payments="Change Payment Method";
+  String proceedCheckout="Checkout";
+  String emptyCart="Your cart is empty!";
+  String chooseCategory="Choose Your Favourite";
+  String noInternet = "https://cdn-icons-png.flaticon.com/512/706/706858.png";
+  String ordersHistory="Orders History";
+  String adminPanel="Admin Panel Login";
+  String adminCreate="Admin Account Create";
+  String helloAdmin="Hello to Admin Panel";
+  String addUser="Add User";
+  String removeUser="Remove User";
+  String editUser="Edit User";
+  String addFood="Add Food";
+  String removeFood="Remove Food";
+  String editFood="Edit Food";
+  String foodData="All Foods Data";
+}
