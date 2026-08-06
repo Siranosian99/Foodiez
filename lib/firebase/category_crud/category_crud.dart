@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:foodiez/firebase/firebase_services.dart';
 
-import '../../data/models/catagory_model.dart';
+import '../../models/catagory_model.dart';
 
 class CategoriesCrud{
   CollectionReference categories =

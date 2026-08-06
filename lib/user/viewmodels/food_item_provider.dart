@@ -1,0 +1,36 @@
+import 'package:flutter/cupertino.dart';
+import 'package:foodiez/user/repository/food_item_repository.dart';
+
+import '../../models/food_model.dart';
+
+class FoodItemProvider extends ChangeNotifier{
+  final FoodItemRepository repository;
+  List<FoodModel> foods=[];
+  FoodItemProvider(this.repository);
+  Future<List<FoodModel>> fetchAllFoods(String key) async {
+    foods = await repository.fetchAllFoods(key);
+    return foods;
+  }
+  Future<void> updateFoodItem(int index, String name, String description,
+      String imageUrl, String price, String discount, String key) async {
+    await repository.updateFoodItem(
+        index, name, description, imageUrl, price, discount, key);
+  }
+
+  Future<void> deleteFoodItem(int index) async {
+    await repository.deleteFoodItem(index);
+  }
+
+  Future<void> addFoodItem(
+      int count,
+      String menuId,
+      String name,
+      String description,
+      String image,
+      String price,
+      String discount,
+      String key) async {
+    await repository.addFoodItem(
+        count, menuId, name, description, image, price, discount, key);
+  }
+}

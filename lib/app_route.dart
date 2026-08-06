@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:foodiez/admin_app/screens/fetched_food_data.dart';
-import 'package:foodiez/admin_app/screens/login_screen.dart';
-import 'package:foodiez/admin_app/screens/sign_up_screen.dart';
-import 'package:foodiez/constants/route_names.dart';
+import 'package:foodiez/admin/views/fetched_food_data.dart';
+import 'package:foodiez/admin/views/login_screen.dart';
+import 'package:foodiez/admin/views/sign_up_screen.dart';
+
 import 'package:foodiez/firebase/firebase_service_call.dart';
-import 'package:foodiez/methods/shared_prefences.dart';
-import 'package:foodiez/screens/catagories.dart';
-import 'package:foodiez/screens/checkout_screen.dart';
-import 'package:foodiez/screens/forget_password.dart';
-import 'package:foodiez/screens/inside_catagories.dart';
-import 'package:foodiez/screens/bascket.dart';
-import 'package:foodiez/screens/login_screen.dart';
-import 'package:foodiez/screens/select_location_screen.dart';
-import 'package:foodiez/screens/signUp_screen.dart';
-import 'admin_app/screens/fetched_inside_foods.dart';
-import 'screens/previous_orders.dart';
+import 'package:foodiez/user/viewmodels/shared_prefences.dart';
+import 'package:foodiez/user/views/catagories.dart';
+import 'package:foodiez/user/views/checkout_screen.dart';
+import 'package:foodiez/user/views/forget_password.dart';
+import 'package:foodiez/user/views/inside_catagories.dart';
+import 'package:foodiez/user/views/bascket.dart';
+import 'package:foodiez/user/views/login_screen.dart';
+import 'package:foodiez/user/views/select_location_screen.dart';
+import 'package:foodiez/user/views/signUp_screen.dart';
+import 'admin/views/fetched_inside_foods.dart';
+import 'core/constants/route_names.dart';
+import 'user/views/previous_orders.dart';
 
 
 class AppRouter {

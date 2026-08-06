@@ -4,7 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:foodiez/firebase/firebase_services.dart';
 
-import '../../data/models/user_model.dart';
+import '../../models/user_model.dart';
 class UserCrud{
   CollectionReference users=FirebaseServices.firestore.collection('users');
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;

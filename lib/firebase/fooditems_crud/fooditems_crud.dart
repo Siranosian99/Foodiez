@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../../data/models/food_model.dart';
+import '../../models/food_model.dart';
 import '../firebase_services.dart';
 
 class FoodItemsCrud{

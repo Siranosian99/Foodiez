@@ -2,9 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:foodiez/firebase/firebase_services.dart';
 
-import '../../admin_app/screens/orders_screen.dart';
-import '../../data/models/food_model.dart';
-import '../../data/models/request_model.dart';
+import '../../admin/views/orders_screen.dart';
+import '../../models/food_model.dart';
+import '../../models/request_model.dart';
 
 class OrdersCrud{
 CollectionReference orders=FirebaseServices.firestore

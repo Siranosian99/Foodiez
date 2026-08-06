@@ -3,7 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:foodiez/firebase/firebase_services.dart';
 
-import '../../constants/route_names.dart';
+import '../../core/constants/route_names.dart';
+
 
 class AdminCrud{
   CollectionReference admin=FirebaseServices.firestore
