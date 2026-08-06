@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:foodiez/admin/views/fetched_food_data.dart';
 import 'package:foodiez/admin/views/login_screen.dart';
 import 'package:foodiez/admin/views/sign_up_screen.dart';
-
-import 'package:foodiez/firebase/firebase_service_call.dart';
-import 'package:foodiez/user/viewmodels/shared_prefences.dart';
 import 'package:foodiez/user/views/catagories.dart';
 import 'package:foodiez/user/views/checkout_screen.dart';
 import 'package:foodiez/user/views/forget_password.dart';

@@ -9,7 +9,6 @@ import 'package:foodiez/user/viewmodels/provider.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../core/constants/route_names.dart';
-import '../../firebase/firebase_service_call.dart';
 import '../viewmodels/shared_prefences.dart';
 import '../widgets/items_card.dart';
 import '../widgets/loading_shimmer.dart';
@@ -27,7 +26,7 @@ class _InsideCatagoriesState extends State<InsideCatagories> with LoadingShimmer
   List<CategoryModel> categories = [];
   // List<RequestModel> orders = [];
   List<FoodModel> foods = [];
-  FirebaseCall call = FirebaseCall();
+
   bool isLoading = true;
 
   @override

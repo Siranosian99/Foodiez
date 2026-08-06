@@ -3,7 +3,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:foodiez/models/user_model.dart';
-import 'package:foodiez/firebase/firebase_service_call.dart';
 
 import '../../core/notification_server/notification_server.dart';
 

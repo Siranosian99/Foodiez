@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:foodiez/user/viewmodels/admin_crud_provider.dart';
 import 'package:foodiez/user/viewmodels/navigator_method.dart';
 import 'package:foodiez/user/widgets/login_button.dart';
 import 'package:foodiez/user/widgets/login_textForm_field.dart';
 import 'package:foodiez/user/widgets/signup_button.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/constants/my_sizes.dart';
 import '../../core/constants/my_texts.dart';
 import '../../core/constants/route_names.dart';
-import '../../firebase/firebase_service_call.dart';
 class AdminCreate extends StatefulWidget {
   const AdminCreate({super.key});
 
@@ -16,7 +17,7 @@ class AdminCreate extends StatefulWidget {
 }
 
 class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
-  final FirebaseCall _call=FirebaseCall();
+
   TextEditingController emailController = TextEditingController();
   TextEditingController passController = TextEditingController();
   void login(){
@@ -64,7 +65,7 @@ class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
               obscureText: true,
             ),
             SizedBox(height: MySizes.sizedBoxBTF),
-            LoginButton(Btext: "Sign Up", onPressed:()=>_call.createAdminAccount(emailController.text,passController.text)),
+            LoginButton(Btext: "Sign Up", onPressed:()=> context.read<AdminCrudProvider>().createAdminAccount(emailController.text,passController.text)),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,

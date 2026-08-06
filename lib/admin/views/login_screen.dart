@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:foodiez/firebase/firebase_service_call.dart';
+import 'package:foodiez/user/viewmodels/admin_crud_provider.dart';
+import 'package:foodiez/user/viewmodels/auth_provider.dart';
 import 'package:foodiez/user/viewmodels/navigator_method.dart';
 import 'package:foodiez/user/widgets/login_button.dart';
 import 'package:foodiez/user/widgets/login_textForm_field.dart';
+import 'package:provider/provider.dart';
 import '../../core/constants/my_sizes.dart';
 import '../../core/constants/my_texts.dart';
 import '../../core/constants/route_names.dart';
@@ -15,7 +17,6 @@ class AdminLogin extends StatefulWidget {
 }
 
 class _AdminLoginState extends State<AdminLogin> with NavigatorMixin {
-  final FirebaseCall _call=FirebaseCall();
   TextEditingController emailController = TextEditingController();
   TextEditingController passController = TextEditingController();
   void login(){
@@ -64,7 +65,7 @@ class _AdminLoginState extends State<AdminLogin> with NavigatorMixin {
             ),
             SizedBox(height: MySizes.sizedBoxBTF),
             LoginButton(Btext: "Login", onPressed: (){
-              _call.loginAdminAccount(emailController.text, passController.text, context);
+              context.read<AdminCrudProvider>().loginAdminAccount(emailController.text, passController.text, context);
             }),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,

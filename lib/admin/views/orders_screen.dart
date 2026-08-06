@@ -2,9 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodiez/models/request_model.dart';
-import 'package:foodiez/firebase/firebase_service_call.dart';
+import 'package:foodiez/user/viewmodels/service_provider.dart';
 import 'package:foodiez/user/viewmodels/timer_for_orders.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/notification_manager/notification_service.dart';
 import '../../user/viewmodels/getToken.dart';
@@ -77,7 +78,7 @@ class OrderCard extends StatefulWidget {
 }
 
 class _OrderCardState extends State<OrderCard> with TimerMixin {
-  final FirebaseCall _call = FirebaseCall();
+
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +113,7 @@ class _OrderCardState extends State<OrderCard> with TimerMixin {
               children: [
                 IconButton(
                     onPressed: () async {
-                      _call.toggleIsReady(widget.order.orderId);
+                      context.read<ServiceProvider>().toggleIsReady(widget.order.orderId);
                       await NotificationService.sendNotification(
                         GetToken.token,
                         "Hello Again ${widget.order.orderId} Order is Ready",

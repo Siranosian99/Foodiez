@@ -9,7 +9,7 @@ import 'package:foodiez/user/widgets/tabbar.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/route_names.dart';
-import '../../firebase/firebase_service_call.dart';
+
 import '../viewmodels/getToken.dart';
 import '../viewmodels/shared_prefences.dart';
 import '../widgets/list_tile_catagories.dart';

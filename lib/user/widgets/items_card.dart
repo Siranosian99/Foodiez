@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodiez/models/food_model.dart';
 import 'package:provider/provider.dart';
-import '../../firebase/firebase_service_call.dart';
 import '../viewmodels/shared_prefences.dart';
 import '../viewmodels/provider.dart';
 import 'popup_details.dart';
@@ -23,7 +22,6 @@ class ItemsCard extends StatelessWidget {
     required this.foodItem,
   });
 
-  final FirebaseCall call = FirebaseCall();
   SharedPrefHelper sharedPrefHelper = SharedPrefHelper();
 
   @override

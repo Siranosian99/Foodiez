@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_offline/flutter_offline.dart';
+import 'package:foodiez/user/repository/auth_repository.dart';
 
-import 'package:foodiez/firebase/firebase_service_call.dart';
+
 import 'package:foodiez/user/widgets/login_button.dart';
 import 'package:foodiez/user/widgets/signup_button.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/constants/my_sizes.dart';
 import '../../core/constants/my_texts.dart';
@@ -20,7 +22,7 @@ class SignUpScreen extends StatefulWidget {
 
 class _SignUpScreenState extends State<SignUpScreen> with TopicMixin {
   final formKey = GlobalKey<FormState>();
-  FirebaseCall call = FirebaseCall();
+
   TextEditingController userNController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController passController = TextEditingController();
@@ -128,9 +130,9 @@ class _SignUpScreenState extends State<SignUpScreen> with TopicMixin {
                         SizedBox(height: MySizes.sizedBoxBTF),
                         LoginButton(
                           Btext: MyTexts.signUpButtonTxt,
-                          onPressed: () {
+                          onPressed: () async{
                             if (formKey.currentState!.validate()) {
-                              FirebaseCall().createAccount(
+                              await context.read<UserAuthRepository>().createAccount(
                                 emailController.text,
                                 passController.text,
                                 phoneController.text,

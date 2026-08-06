@@ -1,8 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foodiez/models/user_model.dart';
-import 'package:foodiez/firebase/firebase_service_call.dart';
+import 'package:foodiez/user/viewmodels/auth_provider.dart';
+import 'package:provider/provider.dart';
 
 import '../widgets/buildCopyableTextField.dart';
 import '../widgets/buildPasswordField.dart';
@@ -16,7 +18,6 @@ class UserListScreen extends StatefulWidget {
 
 class _UserListScreenState extends State<UserListScreen> {
   List<UserModel> users = [];
-  FirebaseCall _call=FirebaseCall();
   @override
   void initState() {
     fetchUsers();

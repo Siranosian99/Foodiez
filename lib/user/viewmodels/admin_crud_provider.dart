@@ -5,10 +5,10 @@ class AdminCrudProvider extends ChangeNotifier{
   final AdminCrudRepository repository;
   AdminCrudProvider(this.repository);
   void createAdminAccount(String email, String password) {
-    adminCrud.registerUserAdmin(email, password);
+    repository.createAdminAccount(email, password);
   }
 
   void loginAdminAccount(String email, String password, BuildContext ctx) {
-    adminCrud.signInUserAdmin(email, password, ctx);
+    repository.loginAdminAccount(email, password, ctx);
   }
 }

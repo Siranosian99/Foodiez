@@ -6,7 +6,6 @@ void _showEditFoodDialog(int index,BuildContext context, FoodModel food, Functio
   TextEditingController priceController = TextEditingController(text: food.price);
   TextEditingController discountController = TextEditingController(text: food.discount);
   TextEditingController keysController=TextEditingController(text: food.keys);
-  FirebaseCall call =FirebaseCall();
 
   showModalBottomSheet(
     context: context,
@@ -97,7 +96,7 @@ void _showEditFoodDialog(int index,BuildContext context, FoodModel food, Functio
                   // Delete Button
                   TextButton.icon(
                     onPressed: () {
-                      call.deleteFoodItem(index);
+                      context.read<FoodItemProvider>().deleteFoodItem(index);
                       Navigator.pop(context);
                     },
                     icon: Icon(Icons.delete, color: Colors.red),
@@ -107,7 +106,7 @@ void _showEditFoodDialog(int index,BuildContext context, FoodModel food, Functio
                   // Save Button
                   ElevatedButton(
                     onPressed: () {
-                      call.updateFoodItem(index,nameController.text, descriptionController.text, imageController.text, priceController.text , discountController.text, keysController.text);
+                      context.read<FoodItemProvider>().updateFoodItem(index,nameController.text, descriptionController.text, imageController.text, priceController.text , discountController.text, keysController.text);
                       nameController.clear();
                       descriptionController.clear();
                       imageController.clear();

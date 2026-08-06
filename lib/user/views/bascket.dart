@@ -1,10 +1,5 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:foodiez/models/food_model.dart';
-import 'package:foodiez/firebase/firebase_service_call.dart';
-import 'package:foodiez/user/viewmodels/shared_prefences.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../viewmodels/provider.dart';
 import '../widgets/chechout_container.dart';
 

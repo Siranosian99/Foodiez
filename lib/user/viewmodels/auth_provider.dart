@@ -17,17 +17,17 @@ class UserAuthProvider  extends ChangeNotifier{
     repository.checkSignIn();
   }
 
-  void createAccount(
-      String email, String password, String phone, String uName) {
-    repository.createAccount(email, password, phone, uName);
+  Future<void> createAccount(
+      String email, String password, String phone, String uName)async {
+  await  repository.createAccount(email, password, phone, uName);
   }
 
-  void loginAccount(String email, String password, BuildContext ctx) {
-    repository.loginAccount(email, password, ctx);
+  Future<void> loginAccount(String email, String password, BuildContext ctx)async {
+   await repository.loginAccount(email, password, ctx);
   }
 
-  void signOut(BuildContext context) {
-    repository.signOut(context);
+  Future<void> signOut(BuildContext context)async {
+  await  repository.signOut(context);
   }
 
   Future<List<UserModel>> fetchUsers() async => repository.fetchUsers();

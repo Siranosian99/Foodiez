@@ -7,7 +7,7 @@ void _showAddFoodDialog(String key,BuildContext context) {
   TextEditingController discountController = TextEditingController();
   TextEditingController keysController=TextEditingController(text: key);
   TextEditingController menuIdController=TextEditingController();
-  FirebaseCall call =FirebaseCall();
+
 
   showModalBottomSheet(
     context: context,
@@ -103,7 +103,7 @@ void _showAddFoodDialog(String key,BuildContext context) {
               // Save Button
               ElevatedButton(
                 onPressed: () {
-                  call.addFoodItem(1,menuIdController.text,nameController.text, descriptionController.text, imageController.text, priceController.text , discountController.text, keysController.text);
+                  context.read<FoodItemProvider>().addFoodItem(1,menuIdController.text,nameController.text, descriptionController.text, imageController.text, priceController.text , discountController.text, keysController.text);
                   nameController.clear();
                   descriptionController.clear();
                   imageController.clear();

@@ -4,7 +4,7 @@ void _showAddCategoriesDialog(String key,BuildContext context) {
   TextEditingController imageController = TextEditingController();
   TextEditingController keysController=TextEditingController();
   TextEditingController menuIdController=TextEditingController();
-  FirebaseCall call =FirebaseCall();
+
 
   showModalBottomSheet(
     context: context,
@@ -74,7 +74,7 @@ void _showAddCategoriesDialog(String key,BuildContext context) {
               SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () {
-                  call.addCategory(nameController.text, imageController.text, keysController.text);
+                  context.read<CategoryProvider>().addCategory(nameController.text, imageController.text, keysController.text);
                   nameController.clear();
                   imageController.clear();
                   keysController.clear();

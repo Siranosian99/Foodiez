@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:foodiez/models/food_model.dart';
+import 'package:foodiez/user/viewmodels/request_order_provider.dart';
 import 'package:http/http.dart' as http;
+import 'package:provider/provider.dart';
 
-import '../../firebase/firebase_service_call.dart';
 
 class PaymentManager {
   Map<String, dynamic>? paymentIntent;
-  final FirebaseCall _firebaseCall=FirebaseCall();
+
   Future<void> makePayment(String amount, BuildContext context,String comment,String totalPrice,List<FoodModel> orderedFoodList,String name,String address,bool isReady,int status) async {
     try {
       // Create payment intent data
@@ -49,10 +50,11 @@ class PaymentManager {
       await Stripe.instance.presentPaymentSheet();
       // Show when payment is done
       // Displaying snackbar for it
+      if(!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Paid successfully")),
       );
-      _firebaseCall.requestOrder(comment,totalPrice.toString(),orderedFoodList,name, address,isReady,status);
+      context.read<RequestOrderProvider>().requestOrder(comment,totalPrice.toString(),orderedFoodList,name, address,isReady,status);
       paymentIntent = null;
     } on StripeException catch (e) {
       // If any error comes during payment

@@ -3,7 +3,7 @@ void _showEditCategoryDialog(int index,BuildContext context,CategoryModel catego
   TextEditingController nameController = TextEditingController(text: categories.name);
   TextEditingController imageController = TextEditingController(text: categories.image);
   TextEditingController keysController=TextEditingController(text: categories.keys);
-  FirebaseCall call =FirebaseCall();
+
 
   showModalBottomSheet(
     context: context,
@@ -71,7 +71,7 @@ void _showEditCategoryDialog(int index,BuildContext context,CategoryModel catego
                   // Delete Button
                   TextButton.icon(
                     onPressed: () {
-                      call.deleteCategory(index);
+                      context.read<CategoryProvider>().deleteCategory(index);
                       Navigator.pop(context);
                     },
                     icon: Icon(Icons.delete, color: Colors.red),
@@ -81,7 +81,7 @@ void _showEditCategoryDialog(int index,BuildContext context,CategoryModel catego
                   // Save Button
                   ElevatedButton(
                     onPressed: () {
-                      call.updateCategory(index, nameController.text, imageController.text,keysController.text);
+                      context.read<CategoryProvider>().updateCategory(index, nameController.text, imageController.text,keysController.text);
                       nameController.clear();
                       imageController.clear();
                       keysController.clear();

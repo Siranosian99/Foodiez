@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:foodiez/user/repository/auth_repository.dart';
+import 'package:foodiez/user/viewmodels/auth_provider.dart';
+import 'package:provider/provider.dart';
 
-import 'package:foodiez/firebase/firebase_service_call.dart';
 
 import '../../core/constants/my_texts.dart';
 import '../../core/constants/route_names.dart'; // Import the package
 
 class MyDrawer extends StatelessWidget {
-  FirebaseCall call=FirebaseCall();
+
   String name;
   MyDrawer({required this.name});
   @override
@@ -50,7 +52,7 @@ class MyDrawer extends StatelessWidget {
             leading: FaIcon(FontAwesomeIcons.signOut),
             title: Text(MyTexts.signOut),
             onTap: () {
-             call.signOut(context);
+             context.read<UserAuthProvider>().signOut(context);
             },
           ),
           Spacer(),

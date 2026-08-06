@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../../core/constants/route_names.dart';
 import '../../models/catagory_model.dart';
 import '../../models/food_model.dart';
-import '../../firebase/firebase_service_call.dart';
 part '../viewmodels/show_edit_category.dart';
 
 class ItemsList extends StatefulWidget {

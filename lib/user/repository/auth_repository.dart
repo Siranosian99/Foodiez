@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:foodiez/firebase/firebase_service_call.dart';
 import 'package:foodiez/firebase/login_signup_crud/login_signup_crud.dart';
 import 'package:foodiez/firebase/users_crud/user_crud.dart';
 import 'package:foodiez/user/views/login_screen.dart';

@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodiez/firebase/firebase_service_call.dart';
+import 'package:foodiez/user/viewmodels/request_order_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/constants/route_names.dart';
@@ -40,6 +40,7 @@ class CheckoutScreen extends StatefulWidget {
 
 class _CheckoutScreenState extends State<CheckoutScreen>
     with NavigatorMixin, fetchUserById {
+  final PaymentManager paymentManager =PaymentManager();
   List<FoodModel> foodItems = [];
   TextEditingController location = TextEditingController();
   TextEditingController comment = TextEditingController();
@@ -63,7 +64,6 @@ class _CheckoutScreenState extends State<CheckoutScreen>
 
   @override
   Widget build(BuildContext context) {
-    FirebaseCall firebaseCall = FirebaseCall();
     final provider = Provider.of<FoodProvider>(context);
     return Scaffold(
       appBar: AppBar(
@@ -190,7 +190,8 @@ class _CheckoutScreenState extends State<CheckoutScreen>
               child: ElevatedButton(
                 onPressed: () async {
                   if (selectedMethod == PaymentsMethod.Cash) {
-                    await firebaseCall.requestOrder(
+
+                    await context.read<RequestOrderProvider>().requestOrder(
                         comment.text,
                         provider.totalPrice.toString(),
                         provider.foodItems,
@@ -200,7 +201,7 @@ class _CheckoutScreenState extends State<CheckoutScreen>
                         widget.status?? 0
                     );
                   } else if (selectedMethod == PaymentsMethod.Card) {
-                    await PaymentManager().makePayment(
+                    await paymentManager.makePayment(
                         provider.totalPrice.toString(),
                         context,
                         comment.text,

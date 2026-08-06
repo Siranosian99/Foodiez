@@ -7,7 +7,6 @@ void _showEditUsersDialog(BuildContext context, int index, UserModel user) {
   TextEditingController tokenController = TextEditingController(text: user.uToken);
   TextEditingController idController = TextEditingController(text: user.uid);
 
-  FirebaseCall call = FirebaseCall();
 
   showModalBottomSheet(
     context: context,
@@ -56,7 +55,7 @@ void _showEditUsersDialog(BuildContext context, int index, UserModel user) {
                   // Delete Button
                   TextButton.icon(
                     onPressed: () {
-                      call.deleteUser(index);
+                      context.read<UserAuthProvider>().deleteUser(index);
                       Navigator.pop(context);
                     },
                     icon: Icon(Icons.delete, color: Colors.red),
@@ -66,7 +65,7 @@ void _showEditUsersDialog(BuildContext context, int index, UserModel user) {
                   // Save Button
                   ElevatedButton.icon(
                     onPressed: () {
-                       call.updateUser(index, emailController.text, passwordController.text, phoneController.text, nameController.text);
+                      context.read<UserAuthProvider>().updateUser(index, emailController.text, passwordController.text, phoneController.text, nameController.text);
                       Navigator.pop(context);
                     },
                     icon: Icon(Icons.save),
