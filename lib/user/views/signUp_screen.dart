@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_offline/flutter_offline.dart';
 import 'package:foodiez/user/repository/auth_repository.dart';
+import 'package:foodiez/user/viewmodels/auth_provider.dart';
 
 
 import 'package:foodiez/user/widgets/login_button.dart';
@@ -43,9 +44,10 @@ class _SignUpScreenState extends State<SignUpScreen> with TopicMixin {
     passController.clear();
     phoneController.clear();
   }
-  bool check = call.checker;
+  bool check = false;
   @override
   Widget build(BuildContext context) {
+
 
     return Scaffold(
       appBar: AppBar(

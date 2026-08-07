@@ -9,6 +9,7 @@ class FoodItemProvider extends ChangeNotifier{
   FoodItemProvider(this.repository);
   Future<List<FoodModel>> fetchAllFoods(String key) async {
     foods = await repository.fetchAllFoods(key);
+    notifyListeners();
     return foods;
   }
   Future<void> updateFoodItem(int index, String name, String description,

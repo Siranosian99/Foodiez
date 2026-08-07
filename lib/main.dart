@@ -3,18 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:foodiez/firebase/admin_crud/admin_crud.dart';
 import 'package:foodiez/firebase/firebase_services.dart';
+import 'package:foodiez/firebase/fooditems_crud/fooditems_crud.dart';
 import 'package:foodiez/firebase/login_signup_crud/login_signup_crud.dart';
 import 'package:foodiez/firebase/orders_crud/orders_crud.dart';
 import 'package:foodiez/firebase/users_crud/user_crud.dart';
 import 'package:foodiez/user/repository/admin_crud_repository.dart';
 import 'package:foodiez/user/repository/auth_repository.dart';
 import 'package:foodiez/user/repository/category_repository.dart';
+import 'package:foodiez/user/repository/food_item_repository.dart';
 import 'package:foodiez/user/repository/request_order_repository.dart';
 import 'package:foodiez/user/repository/service_repository.dart';
 import 'package:foodiez/user/repository/user_cart_repository.dart';
 import 'package:foodiez/user/viewmodels/admin_crud_provider.dart';
 import 'package:foodiez/user/viewmodels/auth_provider.dart';
 import 'package:foodiez/user/viewmodels/category_provider.dart';
+import 'package:foodiez/user/viewmodels/food_item_provider.dart';
 import 'package:foodiez/user/viewmodels/local_data_saver.dart';
 import 'package:foodiez/user/viewmodels/request_order_provider.dart';
 import 'package:foodiez/user/viewmodels/service_provider.dart';
@@ -58,6 +61,9 @@ void main() async {
           ),
           ChangeNotifierProvider(
             create: (_) => ServiceProvider(ServiceRepository(FirebaseServices())),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => FoodItemProvider(FoodItemRepository(FoodItemsCrud())),
           ),
         ],
         child: Foodiez(

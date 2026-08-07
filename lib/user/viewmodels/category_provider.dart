@@ -5,7 +5,9 @@ import '../repository/category_repository.dart';
 
 class CategoryProvider  extends ChangeNotifier{
    final CategoryRepository repository;
-  CategoryProvider(this.repository);
+  CategoryProvider(this.repository){
+    fetchAllCategories();
+  }
   List<CategoryModel> categories = [];
 
   Future<void> fetchAllCategories()async{
@@ -19,15 +21,18 @@ class CategoryProvider  extends ChangeNotifier{
    // }
    Future<void> addCategory(String name, String image, String key) async {
      await repository.addCategory(name, image, key);
+     notifyListeners();
    }
 
    Future<void> updateCategory(
        int index, String name, String imageUrl, String key) async {
      await repository.updateCategory(index, name, imageUrl, key);
+     notifyListeners();
    }
 
    Future<void> deleteCategory(int index) async {
      await repository.deleteCategory(index);
+     notifyListeners();
    }
 
 

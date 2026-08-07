@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_offline/flutter_offline.dart';
 import 'package:foodiez/user/repository/auth_repository.dart';
+import 'package:foodiez/user/viewmodels/auth_provider.dart';
 
 import 'package:foodiez/user/views/catagories.dart';
 import 'package:foodiez/user/widgets/login_button.dart';
@@ -119,7 +120,7 @@ class _LoginSignupState extends State<LoginSignup> {
                               Btext: MyTexts.loginButtonTxt,
                               onPressed: () {
                                 if (formKey.currentState!.validate()) {
-                                  context.read<UserAuthRepository>().loginAccount(
+                                  context.read<UserAuthProvider>().loginAccount(
                                     emailController.text,
                                     passController.text,
                                     context,

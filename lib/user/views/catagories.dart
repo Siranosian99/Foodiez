@@ -32,32 +32,33 @@ class _CatagoriesState extends State<Catagories> with fetchUserById {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<CategoryProvider>(builder: (context, provider, child) {
       return Scaffold(
         key: _scaffoldKey,
         drawer: MyDrawer(
           name: userName,
         ),
-        body: GestureDetector(
-          onLongPress: () {
-            _scaffoldKey.currentState?.openDrawer();
-          },
-          child: ListView.builder(
-            itemBuilder: (context, index) => GestureDetector(
-              onTap: () {
-                Navigator.pushNamed(context, RouteNames.insideCatagories,
-                    arguments: index);
-              },
-              child: ListTileCategories(
-                src: provider.categories[index].image.toString(),
-                ctgry: provider.categories[index].name.toString(),
-                keys: provider.categories[index].keys.toString(),
+        body: Consumer<CategoryProvider>(builder: (context, provider, child) {
+          return GestureDetector(
+            onLongPress: () {
+              _scaffoldKey.currentState?.openDrawer();
+            },
+            child: ListView.builder(
+              itemBuilder: (context, index) => GestureDetector(
+                onTap: () {
+                  Navigator.pushNamed(context, RouteNames.insideCatagories,
+                      arguments: provider.categories[index].keys);
+                },
+                child: ListTileCategories(
+                  src: provider.categories[index].image.toString(),
+                  ctgry: provider.categories[index].name.toString(),
+                  keys: provider.categories[index].keys.toString(),
+                ),
               ),
+              itemCount: provider.categories.length,
             ),
-            itemCount: provider.categories.length,
-          ),
-        ),
       );
-    });
+    }));
   }
 }
+
+
