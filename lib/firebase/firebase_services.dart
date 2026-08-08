@@ -4,14 +4,12 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:foodiez/models/catagory_model.dart';
 import 'package:foodiez/models/food_model.dart';
-import 'package:foodiez/user/viewmodels/shared_prefences.dart';
 import 'package:foodiez/user/views/catagories.dart';
 
 
 class FirebaseServices {
   static FirebaseFirestore firestore=FirebaseFirestore.instance;
   static FirebaseAuth auth = FirebaseAuth.instance;
-  SharedPrefHelper sharedPrefHelper = SharedPrefHelper();
   static User? user = FirebaseAuth.instance.currentUser;
 
   CollectionReference foods = FirebaseFirestore.instance.collection('Foods');

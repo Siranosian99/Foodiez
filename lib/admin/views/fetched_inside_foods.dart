@@ -9,7 +9,6 @@ import 'package:foodiez/user/viewmodels/food_item_provider.dart';
 import 'package:foodiez/user/viewmodels/navigator_method.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../user/viewmodels/shared_prefences.dart';
 import '../../user/widgets/items_card.dart';
 import '../../user/widgets/loading_shimmer.dart';
 part '../viewmodels/show_edit_food.dart';

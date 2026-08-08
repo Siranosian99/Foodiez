@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodiez/models/food_model.dart';
 import 'package:provider/provider.dart';
-import '../viewmodels/shared_prefences.dart';
 import '../viewmodels/provider.dart';
 import 'popup_details.dart';
 
@@ -22,7 +21,7 @@ class ItemsCard extends StatelessWidget {
     required this.foodItem,
   });
 
-  SharedPrefHelper sharedPrefHelper = SharedPrefHelper();
+
 
   @override
   Widget build(BuildContext context) {

@@ -6,9 +6,11 @@ import '../../models/food_model.dart';
 class FoodItemProvider extends ChangeNotifier{
   final FoodItemRepository repository;
   List<FoodModel> foods=[];
+  bool isLoading=true;
   FoodItemProvider(this.repository);
   Future<List<FoodModel>> fetchAllFoods(String key) async {
     foods = await repository.fetchAllFoods(key);
+    isLoading=false;
     notifyListeners();
     return foods;
   }

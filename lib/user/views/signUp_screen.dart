@@ -3,7 +3,6 @@ import 'package:flutter_offline/flutter_offline.dart';
 import 'package:foodiez/user/repository/auth_repository.dart';
 import 'package:foodiez/user/viewmodels/auth_provider.dart';
 
-
 import 'package:foodiez/user/widgets/login_button.dart';
 import 'package:foodiez/user/widgets/signup_button.dart';
 import 'package:provider/provider.dart';
@@ -44,11 +43,11 @@ class _SignUpScreenState extends State<SignUpScreen> with TopicMixin {
     passController.clear();
     phoneController.clear();
   }
+
   bool check = false;
+
   @override
   Widget build(BuildContext context) {
-
-
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -132,14 +131,16 @@ class _SignUpScreenState extends State<SignUpScreen> with TopicMixin {
                         SizedBox(height: MySizes.sizedBoxBTF),
                         LoginButton(
                           Btext: MyTexts.signUpButtonTxt,
-                          onPressed: () async{
+                          onPressed: () async {
                             if (formKey.currentState!.validate()) {
-                              await context.read<UserAuthRepository>().createAccount(
-                                emailController.text,
-                                passController.text,
-                                phoneController.text,
-                                userNController.text,
-                              );
+                              await context
+                                  .read<UserAuthRepository>()
+                                  .createAccount(
+                                    emailController.text,
+                                    passController.text,
+                                    phoneController.text,
+                                    userNController.text,
+                                  );
                             }
                           },
                         ),
@@ -147,11 +148,6 @@ class _SignUpScreenState extends State<SignUpScreen> with TopicMixin {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            TextButton(
-                                onPressed: () {
-                                  print(check);
-                                },
-                                child: Text("fac eu")),
                             Text(MyTexts.haveAccount),
                             SignupButton(
                               onPressed: () {

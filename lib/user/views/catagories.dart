@@ -11,7 +11,6 @@ import 'package:provider/provider.dart';
 import '../../core/constants/route_names.dart';
 
 import '../viewmodels/getToken.dart';
-import '../viewmodels/shared_prefences.dart';
 import '../widgets/list_tile_catagories.dart';
 
 class Catagories extends StatefulWidget {

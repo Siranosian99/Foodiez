@@ -24,8 +24,9 @@ class AppRouter {
           settings: settings
         );
       case RouteNames.insideCatagories:
+        final key = settings.arguments as String;
         return MaterialPageRoute(
-          builder: (_) => InsideCatagories(text: '',),
+          builder: (_) => InsideCatagories(categoryKey: key,),
           settings: settings,
         );
       case RouteNames.bascket:

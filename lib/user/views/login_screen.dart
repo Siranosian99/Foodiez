@@ -24,27 +24,36 @@ class LoginSignup extends StatefulWidget {
 class _LoginSignupState extends State<LoginSignup> {
   bool check = (FirebaseAuth.instance.currentUser != null) &&
       (FirebaseAuth.instance.currentUser!.emailVerified);
+  final formKey = GlobalKey<FormState>();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
+
+  void clearTxtFields() {
+    emailController.clear();
+    passController.clear();
+    phoneController.clear();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passController.dispose();
+    phoneController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final formKey = GlobalKey<FormState>();
-    TextEditingController emailController = TextEditingController();
-    TextEditingController passController = TextEditingController();
-    TextEditingController phoneController = TextEditingController();
-    void clearTxtFields() {
-      emailController.clear();
-      passController.clear();
-      phoneController.clear();
-    }
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.amber,
         centerTitle: true,
         title: check
-            ? Text(MyTexts.chooseCategory, style: TextStyle(
-          fontWeight: FontWeight.w600,
-        ))
+            ? Text(MyTexts.chooseCategory,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                ))
             : Text(MyTexts.loginTitle,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
@@ -118,23 +127,16 @@ class _LoginSignupState extends State<LoginSignup> {
                             SizedBox(height: MySizes.sizedBoxBTF),
                             LoginButton(
                               Btext: MyTexts.loginButtonTxt,
-                              onPressed: () {
+                              onPressed: () async {
                                 if (formKey.currentState!.validate()) {
-                                  context.read<UserAuthProvider>().loginAccount(
-                                    emailController.text,
-                                    passController.text,
-                                    context,
-                                  );
+                                  await context
+                                      .read<UserAuthProvider>()
+                                      .loginAccount(
+                                        emailController.text,
+                                        passController.text,
+                                        context,
+                                      );
                                 }
-
-                                // FirebaseCall().verifyOTP(phoneController.text,phoneController.text, "111111");
-                                // await FirebaseAuth.instance.verifyPhoneNumber(
-                                //   phoneNumber:phoneController.text,
-                                //   verificationCompleted: (PhoneAuthCredential credential) {},
-                                //   verificationFailed: (FirebaseAuthException e) {},
-                                //   codeSent: (String verificationId, int? resendToken) {},
-                                //   codeAutoRetrievalTimeout: (String verificationId) {},
-                                // );
                               },
                             ),
                             Row(
@@ -197,12 +199,12 @@ class _LoginSignupState extends State<LoginSignup> {
                             // Vibrant color
                             shadows: [
                               Shadow(
-                                blurRadius: 5.0, // Soft blur effect
+                                blurRadius: 5.0,
                                 color: Colors.black.withValues(alpha: 0.5),
-                                offset: Offset(3.0, 3.0), // Shadow offset
+                                offset: Offset(3.0, 3.0),
                               ),
                             ],
-                            letterSpacing: 2.0, // Adds spacing between letters
+                            letterSpacing: 2.0,
                           ),
                           textAlign: TextAlign.center,
                         )
@@ -210,7 +212,7 @@ class _LoginSignupState extends State<LoginSignup> {
                     ),
                   );
           },
-          child: const SizedBox.shrink(), // Fallback child widget
+          child: const SizedBox.shrink(),
         ),
       ),
     );
