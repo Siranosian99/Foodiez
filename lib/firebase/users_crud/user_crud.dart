@@ -5,15 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:foodiez/firebase/firebase_services.dart';
 
 import '../../models/user_model.dart';
-class UserCrud{
-  CollectionReference users=FirebaseServices.firestore.collection('users');
+
+class UserCrud {
+  CollectionReference users = FirebaseServices.firestore.collection('users');
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  String userName = '';
 
   Future<void> createAccount(
       String email, String password, String phone, String uName) async {
     try {
-      UserCredential userCredential = await FirebaseServices.auth.createUserWithEmailAndPassword(
-          email: email, password: password);
+      UserCredential userCredential = await FirebaseServices.auth
+          .createUserWithEmailAndPassword(email: email, password: password);
       String uid = userCredential.user!.uid;
       String? fcmToken = await _firebaseMessaging.getToken();
       UserModel userModel = UserModel(
@@ -24,7 +26,8 @@ class UserCrud{
         uToken: fcmToken.toString(),
         uName: uName,
       );
-      if (FirebaseServices.auth.currentUser != null && !FirebaseServices.auth.currentUser!.emailVerified) {
+      if (FirebaseServices.auth.currentUser != null &&
+          !FirebaseServices.auth.currentUser!.emailVerified) {
         await FirebaseServices.auth.currentUser?.sendEmailVerification();
       }
       await users
@@ -40,18 +43,16 @@ class UserCrud{
       print(e);
     }
   }
-Future<void> deleteUser(int index) async {
-  QuerySnapshot snapshot =
-  await users.get();
-  List<String> documentIds = snapshot.docs.map((doc) => doc.id).toList();
-  await users
-      .doc(documentIds[index])
-      .delete();
-}
+
+  Future<void> deleteUser(int index) async {
+    QuerySnapshot snapshot = await users.get();
+    List<String> documentIds = snapshot.docs.map((doc) => doc.id).toList();
+    await users.doc(documentIds[index]).delete();
+  }
+
   Future<List<UserModel>> fetchUsers() async {
     try {
-      QuerySnapshot snapshot =
-      await users.get();
+      QuerySnapshot snapshot = await users.get();
 
       // Map each document to its data
       return snapshot.docs.map((doc) {
@@ -71,37 +72,58 @@ Future<void> deleteUser(int index) async {
       return [];
     }
   }
-Future<void> updateUser(int index, String email, String password,
-    String phone, String uName) async {
-  try {
-    QuerySnapshot snapshot =
-    await users.get();
-    List<String> documentIds = snapshot.docs.map((doc) => doc.id).toList();
-    await users
-        .doc(documentIds[index])
-        .update({
-      'email': email,
-      'password': password,
-      'phone': phone,
-      'uid': password,
-      'uName': uName
-    });
-    print("Category item updated successfully!");
-  } catch (e) {
-    print("Error updating food item: $e");
+
+  Future<void> updateUser(int index, String email, String password,
+      String phone, String uName) async {
+    try {
+      QuerySnapshot snapshot = await users.get();
+      List<String> documentIds = snapshot.docs.map((doc) => doc.id).toList();
+      await users.doc(documentIds[index]).update({
+        'email': email,
+        'password': password,
+        'phone': phone,
+        'uid': password,
+        'uName': uName
+      });
+      print("Category item updated successfully!");
+    } catch (e) {
+      print("Error updating food item: $e");
+    }
   }
 
-}
-Future<void> resetPassword(BuildContext context,String emailController) async {
-  try {
-    await FirebaseServices.auth.sendPasswordResetEmail(email: emailController);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Password reset email sent! Check your inbox.')),
-    );
-  } catch (e) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Error: ${e.toString()}')),
-    );
+  Future<void> resetPassword(
+      BuildContext context, String emailController) async {
+    try {
+      await FirebaseServices.auth
+          .sendPasswordResetEmail(email: emailController);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Password reset email sent! Check your inbox.')),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: ${e.toString()}')),
+      );
+    }
   }
-}
+
+  Future<String> fetchDataByUid() async {
+    try {
+      User? user = FirebaseAuth.instance.currentUser;
+      if (user == null) {
+        print("No user is logged in.");
+        return ' ';
+      }
+
+      final documentSnapshot = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .get();
+
+      userName = documentSnapshot['uName'];
+      return userName;
+    } catch (e) {
+      print("Error fetching data: $e");
+      return ' ';
+    }
+  }
 }

@@ -1,16 +1,9 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:foodiez/models/catagory_model.dart';
-import 'package:foodiez/firebase/firebase_services.dart';
+import 'package:foodiez/user/viewmodels/auth_provider.dart';
 import 'package:foodiez/user/viewmodels/category_provider.dart';
-import 'package:foodiez/user/viewmodels/fetch_data_byUID_mixin.dart';
 import 'package:foodiez/user/widgets/tabbar.dart';
 import 'package:provider/provider.dart';
-
 import '../../core/constants/route_names.dart';
-
-import '../viewmodels/getToken.dart';
 import '../widgets/list_tile_catagories.dart';
 
 class Catagories extends StatefulWidget {
@@ -20,21 +13,17 @@ class Catagories extends StatefulWidget {
   State<Catagories> createState() => _CatagoriesState();
 }
 
-class _CatagoriesState extends State<Catagories> with fetchUserById {
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    fetchDataByUid();
-  }
+class _CatagoriesState extends State<Catagories> {
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<UserAuthProvider>();
       return Scaffold(
         key: _scaffoldKey,
         drawer: MyDrawer(
-          name: userName,
+          name: provider.user_name,
         ),
         body: Consumer<CategoryProvider>(builder: (context, provider, child) {
           return GestureDetector(

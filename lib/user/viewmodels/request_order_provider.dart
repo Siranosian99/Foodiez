@@ -10,6 +10,7 @@ class RequestOrderProvider  extends ChangeNotifier {
   final RequestOrderRepository repository;
   RequestOrderProvider(this.repository);
   List<RequestModel> orders = [];
+  List<Map<String, dynamic>> previousOrders=[];
   Future<void> requestOrder(
       String comment,
       String totalPrice,
@@ -29,6 +30,12 @@ class RequestOrderProvider  extends ChangeNotifier {
 
   Future<List<RequestModel>> fetchOrders() async {
     orders = await repository.fetchOrders();
+    notifyListeners();
     return orders;
+  }
+  Future<List<Map<String, dynamic>>> fetchOrdersWithId()async{
+   previousOrders= await repository.fetchOrdersWithId();
+   notifyListeners();
+   return previousOrders;
   }
 }

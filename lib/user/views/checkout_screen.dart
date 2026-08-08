@@ -1,18 +1,12 @@
-import 'dart:convert';
-
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:foodiez/user/viewmodels/auth_provider.dart';
 import 'package:foodiez/user/viewmodels/request_order_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../core/constants/route_names.dart';
 import '../../core/payment_manager/stripe_manager.dart';
 import '../../models/food_model.dart';
-import '../../models/request_model.dart';
-import '../viewmodels/fetch_data_byUID_mixin.dart';
+
 import '../viewmodels/navigator_method.dart';
 import '../viewmodels/provider.dart';
 
@@ -22,9 +16,9 @@ extension PaymentsMethodExtension on PaymentsMethod {
   String get displayText {
     switch (this) {
       case PaymentsMethod.Card:
-        return "Credit Card";
+        return "Credit Card 💳";
       case PaymentsMethod.Cash:
-        return "Cash Payment";
+        return "Cash Payment 💵";
     }
   }
 }
@@ -32,16 +26,15 @@ extension PaymentsMethodExtension on PaymentsMethod {
 class CheckoutScreen extends StatefulWidget {
   final bool? isReady;
   final int? status;
-  CheckoutScreen({this.isReady,this.status});
+
+  CheckoutScreen({this.isReady, this.status});
 
   @override
   State<CheckoutScreen> createState() => _CheckoutScreenState();
 }
 
-class _CheckoutScreenState extends State<CheckoutScreen>
-    with NavigatorMixin, fetchUserById {
-  final PaymentManager paymentManager =PaymentManager();
-  List<FoodModel> foodItems = [];
+class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
+  final PaymentManager paymentManager = PaymentManager();
   TextEditingController location = TextEditingController();
   TextEditingController comment = TextEditingController();
   PaymentsMethod? selectedMethod;
@@ -49,22 +42,23 @@ class _CheckoutScreenState extends State<CheckoutScreen>
   String errorMessage = '';
   bool cashChecker = false;
 
-  void NavigateAndScaffoldMessenger(){
-      navigateTo(RouteNames.catagories);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Order confirmed successfully!')),
-      );
+  @override
+  void dispose() {
+    super.dispose();
+    location.dispose();
+    comment.dispose();
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    fetchDataByUid();
+  void NavigateAndScaffoldMessenger() {
+    navigateTo(RouteNames.catagories);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Order confirmed successfully!')),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<FoodProvider>(context);
+    final provider_food = context.watch<FoodProvider>();
     return Scaffold(
       appBar: AppBar(
         title: const Text("Checkout"),
@@ -99,17 +93,13 @@ class _CheckoutScreenState extends State<CheckoutScreen>
               onChanged: (PaymentsMethod? value) {
                 setState(() {
                   selectedMethod = value;
-                });
-                if (selectedMethod == PaymentsMethod.Card) {
-                  setState(() {
+
+                  if (selectedMethod == PaymentsMethod.Card) {
                     cashChecker = false;
-                  });
-                }
-                else if (selectedMethod == PaymentsMethod.Cash) {
-                  setState(() {
-                    cashChecker = true;
-                  });
-                }
+                  } else if (selectedMethod == PaymentsMethod.Cash) {
+                      cashChecker = true;
+                  }
+                });
               },
             ),
             const SizedBox(height: 16),
@@ -130,7 +120,7 @@ class _CheckoutScreenState extends State<CheckoutScreen>
             ),
             const SizedBox(height: 16),
 
-            // Slect Address
+
             const Text(
               "Enter your address...",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -156,7 +146,7 @@ class _CheckoutScreenState extends State<CheckoutScreen>
             ),
             const SizedBox(height: 16),
 
-            // How much to give courier
+
             const Text(
               "Amount to give courier",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -179,41 +169,38 @@ class _CheckoutScreenState extends State<CheckoutScreen>
               ],
             ),
             Text(
-              "Your Order Price:${provider.totalPrice} AMD ֏",
+              "Your Order Price:${provider_food.totalPrice} AMD ֏",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const Spacer(),
 
-            // Confirm Button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () async {
+                  final provider_userAuth = context.read()<UserAuthProvider>();
                   if (selectedMethod == PaymentsMethod.Cash) {
-
                     await context.read<RequestOrderProvider>().requestOrder(
                         comment.text,
-                        provider.totalPrice.toString(),
-                        provider.foodItems,
-                        userName,
+                        provider_food.totalPrice.toString(),
+                        provider_food.foodItems,
+                        provider_userAuth.user_name,
                         selectedAddress,
-                        widget.isReady?? false,
-                        widget.status?? 0
-                    );
+                        widget.isReady ?? false,
+                        widget.status ?? 0);
                   } else if (selectedMethod == PaymentsMethod.Card) {
                     await paymentManager.makePayment(
-                        provider.totalPrice.toString(),
+                        provider_food.totalPrice.toString(),
                         context,
                         comment.text,
-                        provider.totalPrice.toString(),
-                        provider.foodItems,
-                        userName,
+                        provider_food.totalPrice.toString(),
+                        provider_food.foodItems,
+                        provider_userAuth.user_name,
                         selectedAddress,
-                        widget.isReady?? false,
-                        widget.status?? 0
-                    );
+                        widget.isReady ?? false,
+                        widget.status ?? 0);
                   }
-                  await provider.clearCart();
+                  await provider_food.clearCart();
                   NavigateAndScaffoldMessenger();
                 },
                 style: ElevatedButton.styleFrom(

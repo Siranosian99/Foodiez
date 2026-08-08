@@ -65,6 +65,7 @@ void main() async {
           ChangeNotifierProvider(
             create: (_) => FoodItemProvider(FoodItemRepository(FoodItemsCrud())),
           ),
+
         ],
         child: Foodiez(
           appRouter: AppRouter(),

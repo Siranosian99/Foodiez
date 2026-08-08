@@ -7,7 +7,7 @@ import '../viewmodels/getToken.dart';
 class RequestOrderRepository {
   final OrdersCrud ordersCrud;
   RequestOrderRepository(this.ordersCrud);
-  List<RequestModel> orders = [];
+
 
   Future<void> requestOrder(
       String comment,
@@ -27,8 +27,12 @@ class RequestOrderRepository {
   }
 
   Future<List<RequestModel>> fetchOrders() async {
-    orders = await ordersCrud.fetchOrders();
-    return orders;
+    return   await ordersCrud.fetchOrders();
+
+  }
+
+  Future<List<Map<String, dynamic>>> fetchOrdersWithId()async{
+   return await ordersCrud.fetchDataByUid();
   }
 
 }

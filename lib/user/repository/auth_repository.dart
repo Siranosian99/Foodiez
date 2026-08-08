@@ -45,4 +45,9 @@ UserAuthRepository(this.userCrud,this.loginSignUpCrud);
       BuildContext context, String email) async {
     await userCrud.resetPassword(context, email);
   }
+
+  Future<String> fetchDataByUid() async {
+    return await userCrud.fetchDataByUid();
+  }
+
 }
