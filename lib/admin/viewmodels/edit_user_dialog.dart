@@ -54,9 +54,11 @@ void _showEditUsersDialog(BuildContext context, int index, UserModel user) {
                 children: [
                   // Delete Button
                   TextButton.icon(
-                    onPressed: () {
-                      context.read<UserAuthProvider>().deleteUser(index);
-                      Navigator.pop(context);
+                    onPressed: ()async {
+                     await context.read<UserAuthProvider>().deleteUser(index);
+                     if (context.mounted) {
+                       Navigator.pop(context);
+                     }
                     },
                     icon: Icon(Icons.delete, color: Colors.red),
                     label: Text("Delete", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
@@ -64,9 +66,15 @@ void _showEditUsersDialog(BuildContext context, int index, UserModel user) {
 
                   // Save Button
                   ElevatedButton.icon(
-                    onPressed: () {
-                      context.read<UserAuthProvider>().updateUser(index, emailController.text, passwordController.text, phoneController.text, nameController.text);
-                      Navigator.pop(context);
+                    onPressed: ()async {
+                     await context.read<UserAuthProvider>().updateUser(index, emailController.text, passwordController.text, phoneController.text, nameController.text);
+                      emailController.dispose();
+                      passwordController.dispose();
+                      phoneController.dispose();
+                      nameController.dispose();
+                     if (context.mounted) {
+                       Navigator.pop(context);
+                     }
                     },
                     icon: Icon(Icons.save),
                     label: Text("Save"),

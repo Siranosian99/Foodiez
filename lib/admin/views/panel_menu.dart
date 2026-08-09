@@ -20,7 +20,7 @@ class _AdminPanelState extends State<AdminPanel> {
     });
   }
   final List<Widget> _screens = [
-    FetchedCatagories(),
+    FetchedCategories(),
     UserListScreen(),
     SendNotificationScreen(),
   ];

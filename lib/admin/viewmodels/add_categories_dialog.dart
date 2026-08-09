@@ -1,8 +1,7 @@
 part of '../views/fetched_food_data.dart';
-void _showAddCategoriesDialog(String key,BuildContext context) {
+void _showAddCategoriesDialog(BuildContext context) {
   TextEditingController nameController = TextEditingController();
   TextEditingController imageController = TextEditingController();
-  TextEditingController keysController=TextEditingController();
   TextEditingController menuIdController=TextEditingController();
 
 
@@ -52,32 +51,17 @@ void _showAddCategoriesDialog(String key,BuildContext context) {
               SizedBox(height: 10),
 
               // Price & Discount Row
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: keysController,
-                      decoration: InputDecoration(labelText: "Keys", border: OutlineInputBorder()),
-                      keyboardType: TextInputType.number,
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: TextField(
-                      controller: menuIdController,
-                      decoration: InputDecoration(labelText: "Menu ID", border: OutlineInputBorder()),
-                      keyboardType: TextInputType.number,
-                    ),
-                  ),
-                ],
+              TextField(
+                controller: menuIdController,
+                decoration: InputDecoration(labelText: "Menu ID", border: OutlineInputBorder()),
+                keyboardType: TextInputType.number,
               ),
               SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () {
-                  context.read<CategoryProvider>().addCategory(nameController.text, imageController.text, keysController.text);
+                  context.read<CategoryProvider>().addCategory(nameController.text, imageController.text,menuIdController.text);
                   nameController.clear();
                   imageController.clear();
-                  keysController.clear();
                   menuIdController.clear();
                   Navigator.pop(context);
                 },

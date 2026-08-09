@@ -49,7 +49,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
     comment.dispose();
   }
 
-  void NavigateAndScaffoldMessenger() {
+  void navigateAndShowSuccessMessage() {
     navigateTo(RouteNames.catagories);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Order confirmed successfully!')),
@@ -201,7 +201,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                         widget.status ?? 0);
                   }
                   await provider_food.clearCart();
-                  NavigateAndScaffoldMessenger();
+                  navigateAndShowSuccessMessage();
                 },
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),

@@ -3,25 +3,29 @@ import 'package:foodiez/user/repository/food_item_repository.dart';
 
 import '../../models/food_model.dart';
 
-class FoodItemProvider extends ChangeNotifier{
+class FoodItemProvider extends ChangeNotifier {
   final FoodItemRepository repository;
-  List<FoodModel> foods=[];
-  bool isLoading=true;
+  List<FoodModel> foods = [];
+  bool isLoading = true;
+
   FoodItemProvider(this.repository);
+
   Future<List<FoodModel>> fetchAllFoods(String key) async {
     foods = await repository.fetchAllFoods(key);
-    isLoading=false;
+    isLoading = false;
     notifyListeners();
     return foods;
   }
+
   Future<void> updateFoodItem(int index, String name, String description,
       String imageUrl, String price, String discount, String key) async {
     await repository.updateFoodItem(
         index, name, description, imageUrl, price, discount, key);
   }
 
-  Future<void> deleteFoodItem(int index) async {
+  Future<void> deleteFoodItem(int index,String key) async {
     await repository.deleteFoodItem(index);
+    await fetchAllFoods(key);
   }
 
   Future<void> addFoodItem(
@@ -35,5 +39,6 @@ class FoodItemProvider extends ChangeNotifier{
       String key) async {
     await repository.addFoodItem(
         count, menuId, name, description, image, price, discount, key);
+    await fetchAllFoods(key);
   }
 }

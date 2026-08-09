@@ -23,6 +23,12 @@ class _AdminLoginState extends State<AdminLogin> with NavigatorMixin {
     replaceWith(RouteNames.adminCreate);
   }
   @override
+  void dispose() {
+    super.dispose();
+    emailController.dispose();
+    passController.dispose();
+  }
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:AppBar(

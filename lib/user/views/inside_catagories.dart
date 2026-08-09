@@ -46,7 +46,7 @@ class _InsideCatagoriesState extends State<InsideCatagories>
             actions: [
               IconButton(
                 onPressed: () async {
-                  await LocalStorageService.getList(); // Ensure data is loaded
+                  await LocalStorageService.getList();
                   navigateTo(
                     RouteNames.bascket,
                     arguments:await LocalStorageService.getList(),

@@ -7,12 +7,11 @@ class CategoriesCrud{
   CollectionReference categories =
   FirebaseServices.firestore.collection('Category');
 
-  Future<void> addCategory(String name, String image, String key) async {
+  Future<void> addCategory(String name, String image,String menuId) async {
     try {
       // 🔎 Check if a category with the same name and key exists
       QuerySnapshot querySnapshot = await categories
           .where('name', isEqualTo: name)
-          .where('key', isEqualTo: key)
           .get();
 
       if (querySnapshot.docs.isNotEmpty) {
@@ -22,7 +21,7 @@ class CategoriesCrud{
 
       // ✅ If no duplicate found, add the new category
       DocumentReference docRef = categories.doc();
-      await docRef.set({'name': name, 'imgLink': image, 'key': key});
+      await docRef.set({'name': name, 'imgLink': image,'menuId':menuId});
 
       print("✅ Category added successfully!");
     } catch (e) {

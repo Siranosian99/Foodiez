@@ -96,7 +96,7 @@ void _showEditFoodDialog(int index,BuildContext context, FoodModel food, Functio
                   // Delete Button
                   TextButton.icon(
                     onPressed: () {
-                      context.read<FoodItemProvider>().deleteFoodItem(index);
+                      context.read<FoodItemProvider>().deleteFoodItem(index,keysController.text);
                       Navigator.pop(context);
                     },
                     icon: Icon(Icons.delete, color: Colors.red),
@@ -105,14 +105,18 @@ void _showEditFoodDialog(int index,BuildContext context, FoodModel food, Functio
 
                   // Save Button
                   ElevatedButton(
-                    onPressed: () {
-                      context.read<FoodItemProvider>().updateFoodItem(index,nameController.text, descriptionController.text, imageController.text, priceController.text , discountController.text, keysController.text);
-                      nameController.clear();
-                      descriptionController.clear();
-                      imageController.clear();
-                      priceController.clear();
-                      keysController.clear();
-                      Navigator.pop(context);
+                    onPressed: () async{
+                     await context.read<FoodItemProvider>().updateFoodItem(index,nameController.text, descriptionController.text, imageController.text, priceController.text , discountController.text, keysController.text);
+                     nameController.dispose();
+                     descriptionController.dispose();
+                     imageController.dispose();
+                     priceController.dispose();
+                     discountController.dispose();
+                     keysController.dispose();
+
+                     if (context.mounted) {
+                       Navigator.pop(context);
+                     }
                     },
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
                     child: Text("Save", style: TextStyle(color: Colors.white)),

@@ -24,9 +24,9 @@ class AppRouter {
           settings: settings
         );
       case RouteNames.insideCatagories:
-        final key = settings.arguments as String;
+        final name = settings.arguments as String;
         return MaterialPageRoute(
-          builder: (_) => InsideCatagories(categoryKey: key,),
+          builder: (_) => InsideCatagories(categoryKey: name,),
           settings: settings,
         );
       case RouteNames.bascket:
@@ -41,7 +41,7 @@ class AppRouter {
         );
       case RouteNames.prevoiusOrder:
         return MaterialPageRoute(
-          builder: (_) => PrevoiusOrders(),
+          builder: (_) => PreviousOrders(),
           settings: settings,
         );
       case RouteNames.login:
@@ -71,12 +71,13 @@ class AppRouter {
         );
       case RouteNames.adminCategory:
         return MaterialPageRoute(
-          builder: (_) => FetchedCatagories(),
+          builder: (_) => FetchedCategories(),
           settings: settings,
         );
       case RouteNames.adminInsideCategory:
+        final name = settings.arguments as String;
         return MaterialPageRoute(
-          builder: (_) => FetchedInsideCatagories(),
+          builder: (_) => FetchedInsideCategories(categoryName: name),
           settings: settings,
         );
       case RouteNames.resetPassword:

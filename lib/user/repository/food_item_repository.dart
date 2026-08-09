@@ -5,12 +5,11 @@ import '../../models/food_model.dart';
 
 class FoodItemRepository {
   final FoodItemsCrud foodItemsCrud;
-  List<FoodModel> foods = [];
   FoodItemRepository(this.foodItemsCrud);
 
   Future<List<FoodModel>> fetchAllFoods(String key) async {
-    foods = await foodItemsCrud.fetchAllFoods(key);
-    return foods;
+
+    return await foodItemsCrud.fetchAllFoods(key);
   }
   Future<void> updateFoodItem(int index, String name, String description,
       String imageUrl, String price, String discount, String key) async {

@@ -19,8 +19,8 @@ class CategoryProvider  extends ChangeNotifier{
    //   return await categoriesCrud.fetchAllCategories();
    //
    // }
-   Future<void> addCategory(String name, String image, String key) async {
-     await repository.addCategory(name, image, key);
+   Future<void> addCategory(String name, String image,String menuId) async {
+     await repository.addCategory(name, image,menuId);
      notifyListeners();
    }
 

@@ -24,7 +24,7 @@ class _ItemsListState extends State<ItemsList> {
           itemBuilder: (context, index) => GestureDetector(
               onTap: (){
                 Navigator.pushNamed(context, RouteNames.adminInsideCategory,
-                    arguments:index );
+                    arguments:provider.categories[index].name);
               },
               child: ListTileCategories(
                   onTap:()=>_showEditCategoryDialog(index,context,provider.categories[index]),

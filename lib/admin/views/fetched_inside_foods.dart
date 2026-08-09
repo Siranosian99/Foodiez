@@ -13,45 +13,27 @@ import '../../user/widgets/items_card.dart';
 import '../../user/widgets/loading_shimmer.dart';
 part '../viewmodels/show_edit_food.dart';
 part '../viewmodels/add_food_dialog.dart';
-class FetchedInsideCatagories extends StatefulWidget {
+class FetchedInsideCategories extends StatefulWidget {
+   String categoryName;
+   FetchedInsideCategories({super.key,required this.categoryName});
+
   @override
-  State<FetchedInsideCatagories> createState() =>
-      _FetchedInsideCatagoriesState();
+  State<FetchedInsideCategories> createState() =>
+      _FetchedInsideCategoriesState();
 }
 
-class _FetchedInsideCatagoriesState extends State<FetchedInsideCatagories>
+class _FetchedInsideCategoriesState extends State<FetchedInsideCategories>
     with LoadingShimmer, NavigatorMixin {
-  late final int? inx;
-  String titleTxt = '';
-  List<CategoryModel> categories = [];
 
-  // List<FoodModel> foods = [];
-  bool isLoading = true;
 
-  // @override
-  // void didChangeDependencies() {
-  //   super.didChangeDependencies();
-  //   fetchData();
-  // }
 
-  // Future<void> fetchData() async {
-  //   inx = ModalRoute
-  //       .of(context)
-  //       ?.settings
-  //       .arguments as int?;
-  //   if (inx != null) {
-  //     categories = await call.fetchAllCategories();
-  //     titleTxt = categories[inx!].name;
-  //     if (categories.isNotEmpty) {
-  //       foods = await call.fetchAllFoods(categories[inx!].keys);
-  //       titleTxt = categories[inx!].name;
-  //     }
-  //     setState(() {
-  //       isLoading = false;
-  //     });
-  //   }
-  // }
-
+  @override
+  void didChangeDependencies() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<FoodItemProvider>().fetchAllFoods(widget.categoryName);
+    });
+    super.didChangeDependencies();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,11 +45,11 @@ class _FetchedInsideCatagoriesState extends State<FetchedInsideCatagories>
                 color: Colors.amber
             ),
             backgroundColor: Colors.white,
-            title: Text(titleTxt),
+            title: Text(widget.categoryName),
             actions: [
               IconButton(
                 onPressed: () async {
-                  _showAddFoodDialog(categories[inx!].keys.toString(),context);
+                  _showAddFoodDialog(widget.categoryName,context);
                 },
 
                 icon: const FaIcon(
@@ -77,7 +59,7 @@ class _FetchedInsideCatagoriesState extends State<FetchedInsideCatagories>
               ),
             ],
           ),
-          body: isLoading
+          body: foodItemProvider.isLoading
               ? Center(child: buildShimmer()
           )
               : foodItemProvider.foods.isEmpty
@@ -97,22 +79,20 @@ class _FetchedInsideCatagoriesState extends State<FetchedInsideCatagories>
                   _showEditFoodDialog(index,
                       context, foodItemProvider.foods[index], (
                           updatedFood) {
-                        setState(() {
                           foodItemProvider.foods[index] = updatedFood['name'];
                           foodItemProvider.foods[index] = updatedFood['image'];
                           foodItemProvider.foods[index] = updatedFood['description'];
                           foodItemProvider.foods[index] = updatedFood['price'];
                           foodItemProvider.foods[index] = updatedFood['discount'];
-                        });
                       });
                 },
                 foodItem:foodItemProvider.foods[index],
                 index: index,
-                keys: categoryProvider.categories[inx!].keys.toString(),
+                keys:foodItemProvider.foods[index].keys,
               );
             },
           ),
-        ); ;
+        );
       },
     );
   }

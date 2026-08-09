@@ -7,21 +7,21 @@ import 'package:provider/provider.dart';
 
 import '../../core/constants/my_texts.dart';
 part '../viewmodels/add_categories_dialog.dart';
-class FetchedCatagories extends StatefulWidget {
-  const FetchedCatagories({super.key});
+class FetchedCategories extends StatefulWidget {
+  const FetchedCategories({super.key});
 
   @override
-  State<FetchedCatagories> createState() => _FetchedCatagoriesState();
+  State<FetchedCategories> createState() => _FetchedCategoriesState();
 }
 
-class _FetchedCatagoriesState extends State<FetchedCatagories> {
+class _FetchedCategoriesState extends State<FetchedCategories> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:AppBar(
         title:Text(MyTexts.foodData),
         actions: [IconButton(onPressed: (){
-          _showAddCategoriesDialog("3", context);
+          _showAddCategoriesDialog(context);
         }, icon: FaIcon(FontAwesomeIcons.solidPlusSquare))],
       ),
       body:ItemsList());

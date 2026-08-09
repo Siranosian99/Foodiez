@@ -13,8 +13,8 @@ class CategoryRepository {
    return await categoriesCrud.fetchAllCategories();
 
  }
-  Future<void> addCategory(String name, String image, String key) async {
-    await categoriesCrud.addCategory(name, image, key);
+  Future<void> addCategory(String name, String image,String menuId) async {
+    await categoriesCrud.addCategory(name, image, menuId);
   }
 
   Future<void> updateCategory(

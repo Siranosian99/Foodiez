@@ -10,6 +10,6 @@ class RouteNames {
   static const adminLogin="AdminLogin";
   static const adminCreate="AdminCreate";
   static const adminCategory="FetchedCatagories";
-  static const adminInsideCategory="FetchedInsideCatagories";
+  static const adminInsideCategory="FetchedInsideCategories";
   static const resetPassword="ForgotPasswordScreen";
 }

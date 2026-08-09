@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:foodiez/admin/views/login_screen.dart';
 import 'package:foodiez/firebase/admin_crud/admin_crud.dart';
 import 'package:foodiez/firebase/firebase_services.dart';
 import 'package:foodiez/firebase/fooditems_crud/fooditems_crud.dart';
@@ -82,7 +83,7 @@ class Foodiez extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginSignup(),
+      home: AdminLogin(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }

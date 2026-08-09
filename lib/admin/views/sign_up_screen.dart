@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../../core/constants/my_sizes.dart';
 import '../../core/constants/my_texts.dart';
 import '../../core/constants/route_names.dart';
+
 class AdminCreate extends StatefulWidget {
   const AdminCreate({super.key});
 
@@ -16,18 +17,26 @@ class AdminCreate extends StatefulWidget {
   State<AdminCreate> createState() => _AdminCreateState();
 }
 
-class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
-
+class _AdminCreateState extends State<AdminCreate> with NavigatorMixin {
   TextEditingController emailController = TextEditingController();
   TextEditingController passController = TextEditingController();
-  void login(){
+
+  void login() {
     replaceWith(RouteNames.adminLogin);
   }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:AppBar(
-        title:Text(MyTexts.adminCreate),
+      appBar: AppBar(
+        title: Text(MyTexts.adminCreate),
       ),
       body: Padding(
         padding: const EdgeInsets.all(10),
@@ -38,8 +47,7 @@ class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Email is required";
-                } else if (!RegExp(
-                    r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
                     .hasMatch(value)) {
                   return "Enter a valid email";
                 }
@@ -65,18 +73,27 @@ class _AdminCreateState extends State<AdminCreate>  with NavigatorMixin{
               obscureText: true,
             ),
             SizedBox(height: MySizes.sizedBoxBTF),
-            LoginButton(Btext: "Sign Up", onPressed:()=> context.read<AdminCrudProvider>().createAdminAccount(emailController.text,passController.text)),
+            LoginButton(
+                Btext: "Sign Up",
+                onPressed: () => context
+                    .read<AdminCrudProvider>()
+                    .createAdminAccount(
+                        emailController.text, passController.text)),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(MyTexts.haveAccount),
-                SignupButton(onPressed:login, childs: "Login", style: TextStyle(
-                  color: Colors.blue,
-                  decoration: TextDecoration.underline,
-                  decorationThickness: 2,
-                  fontSize: 16,
-                ),)
+                SignupButton(
+                  onPressed: login,
+                  childs: "Login",
+                  style: TextStyle(
+                    color: Colors.blue,
+                    decoration: TextDecoration.underline,
+                    decorationThickness: 2,
+                    fontSize: 16,
+                  ),
+                )
               ],
             ),
           ],

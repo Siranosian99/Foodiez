@@ -12,7 +12,7 @@ class ItemsCard extends StatelessWidget {
   final Widget iconData;
   final FoodModel foodItem;
 
-  ItemsCard({
+  const ItemsCard({
     super.key,
     required this.index,
     required this.keys,

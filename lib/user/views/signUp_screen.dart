@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_offline/flutter_offline.dart';
 import 'package:foodiez/user/repository/auth_repository.dart';
@@ -43,8 +44,7 @@ class _SignUpScreenState extends State<SignUpScreen> with TopicMixin {
     passController.clear();
     phoneController.clear();
   }
-
-  bool check = false;
+  bool? check = FirebaseAuth.instance.currentUser?.emailVerified;
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +134,7 @@ class _SignUpScreenState extends State<SignUpScreen> with TopicMixin {
                           onPressed: () async {
                             if (formKey.currentState!.validate()) {
                               await context
-                                  .read<UserAuthRepository>()
+                                  .read<UserAuthProvider>()
                                   .createAccount(
                                     emailController.text,
                                     passController.text,

@@ -24,17 +24,17 @@ Future<void> addFoodItem(
       print("Food already Exit");
       return;
     }
-    // DocumentReference docRef=foods.doc();
-    // await foods.add({
-    //   'count': count,
-    //   'name': name,
-    //   'description': description,
-    //   'image': image,
-    //   'price': price,
-    //   'discount': discount,
-    //   'keys': key,
-    //   'menuId': menuId,
-    // });
+    DocumentReference docRef=foods.doc();
+    await foods.add({
+      'count': count,
+      'name': name,
+      'description': description,
+      'image': image,
+      'price': price,
+      'discount': discount,
+      'keys': key,
+      'menuId': menuId,
+    });
     print("Food item updated successfully!");
   } catch (e) {
     print("Error updating food item: $e");

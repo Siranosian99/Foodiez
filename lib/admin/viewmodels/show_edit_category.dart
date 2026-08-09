@@ -80,12 +80,14 @@ void _showEditCategoryDialog(int index,BuildContext context,CategoryModel catego
 
                   // Save Button
                   ElevatedButton(
-                    onPressed: () {
-                      context.read<CategoryProvider>().updateCategory(index, nameController.text, imageController.text,keysController.text);
-                      nameController.clear();
-                      imageController.clear();
-                      keysController.clear();
-                      Navigator.pop(context);
+                    onPressed: ()async {
+                     await context.read<CategoryProvider>().updateCategory(index, nameController.text, imageController.text,keysController.text);
+                      nameController.dispose();
+                      imageController.dispose();
+                      keysController.dispose();
+                     if (context.mounted) {
+                       Navigator.pop(context);
+                     }
                     },
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
                     child: Text("Save", style: TextStyle(color: Colors.white)),

@@ -8,14 +8,14 @@ import 'package:provider/provider.dart';
 import '../../core/constants/my_texts.dart';
 import '../../core/date_formater/date_format.dart';
 
-class PrevoiusOrders extends StatefulWidget {
-  const PrevoiusOrders({super.key});
+class PreviousOrders extends StatefulWidget {
+  const PreviousOrders({super.key});
 
   @override
-  _PrevoiusOrdersState createState() => _PrevoiusOrdersState();
+  _PreviousOrdersState createState() => _PreviousOrdersState();
 }
 
-class _PrevoiusOrdersState extends State<PrevoiusOrders> {
+class _PreviousOrdersState extends State<PreviousOrders> {
 
   bool isLoading = false;
   @override
@@ -28,7 +28,7 @@ class _PrevoiusOrdersState extends State<PrevoiusOrders> {
         return isLoading
             ? Center(child: CircularProgressIndicator())
             : provider.previousOrders.isEmpty
-            ? Center(child: Text("No requests found."))
+            ? Center(child: Text("No Orders found."))
             : ListView.builder(
           itemCount: provider.previousOrders.length,
           itemBuilder: (context, index) {
@@ -54,10 +54,10 @@ class _PrevoiusOrdersState extends State<PrevoiusOrders> {
                     Text(
                       "Order Date: ${formatDate(provider.previousOrders[index]['orderDate'])}",
                       style: TextStyle(
-                        fontWeight: FontWeight.bold,      // Make text bold
-                        fontSize: 16,                     // Set a good readable font size
-                        color: Colors.white,              // Set the text color to black for better contrast
-                        backgroundColor: Colors.black,   // Optional: Highlight background color for visibility
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        color: Colors.white,
+                        backgroundColor: Colors.black,
                       ),
                     )
 
