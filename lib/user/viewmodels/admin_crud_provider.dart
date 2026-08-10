@@ -8,7 +8,7 @@ class AdminCrudProvider extends ChangeNotifier{
     repository.createAdminAccount(email, password);
   }
 
-  void loginAdminAccount(String email, String password, BuildContext ctx) {
-    repository.loginAdminAccount(email, password, ctx);
+  Future<void> loginAdminAccount(String email, String password, BuildContext ctx)async {
+   await repository.loginAdminAccount(email, password, ctx);
   }
 }

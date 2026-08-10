@@ -14,6 +14,8 @@ import '../widgets/build_textField.dart';
 part '../viewmodels/edit_user_dialog.dart';
 
 class UserListScreen extends StatefulWidget {
+  const UserListScreen({super.key});
+
   @override
   State<UserListScreen> createState() => _UserListScreenState();
 }
@@ -52,7 +54,7 @@ class _UserListScreenState extends State<UserListScreen> {
                                 backgroundColor: Colors.blueAccent,
                                 child: Icon(Icons.person, color: Colors.white),
                               ),
-                              title: Text(user.uName ?? "Unknown",
+                              title: Text(user.uName,
                                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
                               subtitle: Text(user.email ?? "No Email",
                                   style: TextStyle(color: Colors.grey[700])),
