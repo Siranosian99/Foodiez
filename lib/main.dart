@@ -24,7 +24,9 @@ import 'package:foodiez/user/viewmodels/request_order_provider.dart';
 import 'package:foodiez/user/viewmodels/service_provider.dart';
 import 'package:foodiez/user/views/login_screen.dart';
 import 'package:foodiez/user/viewmodels/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'admin/views/panel_menu.dart';
 import 'app_route.dart';
 import 'core/notification_manager/notification_shower.dart';
 import 'firebase/category_crud/category_crud.dart';
@@ -82,8 +84,11 @@ class Foodiez extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        textTheme: GoogleFonts.poppinsTextTheme(),
+      ),
       debugShowCheckedModeBanner: false,
-      home: AdminLogin(),
+      home: LoginSignup(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }

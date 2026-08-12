@@ -12,6 +12,7 @@ class UserAuthProvider extends ChangeNotifier {
 
   UserAuthProvider(this.repository){
     fetchUserById();
+    fetchUsers();
   }
 
   Future<bool> EmailVerified() async {

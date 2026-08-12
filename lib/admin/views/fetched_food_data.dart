@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodiez/admin/widgets/items_list.dart';
-import 'package:foodiez/user/viewmodels/admin_crud_provider.dart';
 import 'package:foodiez/user/viewmodels/category_provider.dart';
 import 'package:provider/provider.dart';
 

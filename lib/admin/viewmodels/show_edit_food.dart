@@ -107,12 +107,12 @@ void _showEditFoodDialog(int index,BuildContext context, FoodModel food, Functio
                   ElevatedButton(
                     onPressed: () async{
                      await context.read<FoodItemProvider>().updateFoodItem(index,nameController.text, descriptionController.text, imageController.text, priceController.text , discountController.text, keysController.text);
-                     nameController.dispose();
-                     descriptionController.dispose();
-                     imageController.dispose();
-                     priceController.dispose();
-                     discountController.dispose();
-                     keysController.dispose();
+                     nameController.clear();
+                     descriptionController.clear();
+                     imageController.clear();
+                     priceController.clear();
+                     discountController.clear();
+                     keysController.clear();
 
                      if (context.mounted) {
                        Navigator.pop(context);

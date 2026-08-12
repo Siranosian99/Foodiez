@@ -82,9 +82,9 @@ void _showEditCategoryDialog(int index,BuildContext context,CategoryModel catego
                   ElevatedButton(
                     onPressed: ()async {
                      await context.read<CategoryProvider>().updateCategory(index, nameController.text, imageController.text,keysController.text);
-                      nameController.dispose();
-                      imageController.dispose();
-                      keysController.dispose();
+                      nameController.clear();
+                      imageController.clear();
+                      keysController.clear();
                      if (context.mounted) {
                        Navigator.pop(context);
                      }

@@ -8,6 +8,8 @@ import '../../core/notification_server/notification_server.dart';
 
 
 class SendNotificationScreen extends StatefulWidget {
+  const SendNotificationScreen({super.key});
+
   @override
   State<SendNotificationScreen> createState() => _SendNotificationScreenState();
 }
@@ -38,11 +40,11 @@ class _SendNotificationScreenState extends State<SendNotificationScreen> {
               onPressed: () {
                 sendNotification("Hello From Foodiez", _messageController.text);
               },
-              child: Text("Send to All Users"),
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 textStyle: TextStyle(fontSize: 18),
               ),
+              child: Text("Send to All Users"),
             ),
           ],
         ),

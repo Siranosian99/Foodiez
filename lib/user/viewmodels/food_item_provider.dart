@@ -21,6 +21,7 @@ class FoodItemProvider extends ChangeNotifier {
       String imageUrl, String price, String discount, String key) async {
     await repository.updateFoodItem(
         index, name, description, imageUrl, price, discount, key);
+    await fetchAllFoods(key);
   }
 
   Future<void> deleteFoodItem(int index,String key) async {
