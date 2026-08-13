@@ -25,7 +25,7 @@ Future<void> loginAccount(
       Navigator.push(
           ctx,
           MaterialPageRoute(
-            builder: (ctx) => const Catagories(),
+            builder: (ctx) => const Categories(),
           ));
       print('Login successful!');
     }

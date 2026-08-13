@@ -1,4 +1,5 @@
 class FoodModel {
+  final String foodId;
   final String description;
   final String discount;
   final String image;
@@ -9,7 +10,8 @@ class FoodModel {
   int count;
 
   FoodModel(
-      {required this.description,
+      {required this.foodId,
+        required this.description,
       required this.discount,
       required this.image,
       required this.menuId,
@@ -20,6 +22,7 @@ class FoodModel {
 
   Map toMap(FoodModel food) {
     var data = <String, dynamic>{};
+    data['foodId'] = food.foodId;
     data['description'] = food.description;
     data['discount'] = food.discount;
     data['image'] = food.image;
@@ -35,6 +38,7 @@ class FoodModel {
     Map<dynamic, dynamic> mapData,
   ) {
     return FoodModel(
+      foodId:mapData['foodId'],
       description: mapData['description'],
       discount: mapData['discount'],
       image: mapData['image'],

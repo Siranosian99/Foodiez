@@ -24,8 +24,9 @@ Future<void> addFoodItem(
       print("Food already Exit");
       return;
     }
-    DocumentReference docRef=foods.doc();
-    await foods.add({
+    final docRef = foods.doc();
+    await docRef.set({
+      'foodId':docRef.id,
       'count': count,
       'name': name,
       'description': description,
@@ -40,19 +41,18 @@ Future<void> addFoodItem(
     print("Error updating food item: $e");
   }
 }
-Future<void> updateFoodItem(int index, String name, String description,
+Future<void> updateFoodItem(String foodId, String name, String description,
     String imageUrl, String price, String discount, String key) async {
   try {
 
     QuerySnapshot snapshot =
     await foods.get();
-    List<String> documentIds = snapshot.docs.map((doc) => doc.id).toList();
     if(snapshot.docs.isNotEmpty){
-      print("FOod Already Exit");
+      print("Food Already Exit");
     }
-
+    final docRef = foods.doc();
     await foods
-        .doc(documentIds[index])
+        .doc(foodId)
         .update({
       'name': name,
       'description': description,
@@ -87,6 +87,7 @@ Future<List<FoodModel>> fetchAllFoods(String key) async {
     // Map each document to its data
     return snapshot.docs.map((doc) {
       return FoodModel(
+        foodId:  doc['foodId'],
         name: doc['name'],
         // Assuming there’s a 'name' field in food
         price: doc['price'],

@@ -20,7 +20,7 @@ class AppRouter {
     switch (settings.name) {
       case RouteNames.catagories:
         return MaterialPageRoute(
-          builder: (_) => const Catagories(),
+          builder: (_) => const Categories(),
           settings: settings
         );
       case RouteNames.insideCatagories:

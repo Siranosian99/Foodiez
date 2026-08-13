@@ -11,10 +11,10 @@ class FoodItemRepository {
 
     return await foodItemsCrud.fetchAllFoods(key);
   }
-  Future<void> updateFoodItem(int index, String name, String description,
+  Future<void> updateFoodItem(String foodId, String name, String description,
       String imageUrl, String price, String discount, String key) async {
     await foodItemsCrud.updateFoodItem(
-        index, name, description, imageUrl, price, discount, key);
+        foodId, name, description, imageUrl, price, discount, key);
   }
 
   Future<void> deleteFoodItem(int index) async {

@@ -17,10 +17,10 @@ class FoodItemProvider extends ChangeNotifier {
     return foods;
   }
 
-  Future<void> updateFoodItem(int index, String name, String description,
+  Future<void> updateFoodItem(String foodId, String name, String description,
       String imageUrl, String price, String discount, String key) async {
     await repository.updateFoodItem(
-        index, name, description, imageUrl, price, discount, key);
+        foodId, name, description, imageUrl, price, discount, key);
     await fetchAllFoods(key);
   }
 

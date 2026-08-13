@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:foodiez/user/repository/admin_crud_repository.dart';
+import 'package:foodiez/admin/repository/admin_crud_repository.dart';
 
 class AdminCrudProvider extends ChangeNotifier{
   final AdminCrudRepository repository;

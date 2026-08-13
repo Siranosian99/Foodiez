@@ -6,14 +6,14 @@ import 'package:provider/provider.dart';
 import '../../core/constants/route_names.dart';
 import '../widgets/list_tile_catagories.dart';
 
-class Catagories extends StatefulWidget {
-  const Catagories({super.key});
+class Categories extends StatefulWidget {
+  const Categories({super.key});
 
   @override
-  State<Catagories> createState() => _CatagoriesState();
+  State<Categories> createState() => _CategoriesState();
 }
 
-class _CatagoriesState extends State<Catagories> {
+class _CategoriesState extends State<Categories> {
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 

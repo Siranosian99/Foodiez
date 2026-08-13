@@ -11,8 +11,8 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../user/widgets/items_card.dart';
 import '../../user/widgets/loading_shimmer.dart';
-part '../viewmodels/show_edit_food.dart';
-part '../viewmodels/add_food_dialog.dart';
+part '../widgets/show_edit_food.dart';
+part '../widgets/add_food_dialog.dart';
 class FetchedInsideCategories extends StatefulWidget {
    String categoryName;
    FetchedInsideCategories({super.key,required this.categoryName});
@@ -74,9 +74,10 @@ class _FetchedInsideCategoriesState extends State<FetchedInsideCategories>
             itemCount: foodItemProvider.foods.length, // Corrected to use foods.length
             itemBuilder: (context, index) {
               return ItemsCard(
+                key: ValueKey(foodItemProvider.foods[index].menuId),
                 iconData: FaIcon(FontAwesomeIcons.solidEdit),
                 onPress: () {
-                  _showEditFoodDialog(index,
+                  _showEditFoodDialog(index, foodItemProvider.foods[index].foodId,
                       context, foodItemProvider.foods[index], (
                           updatedFood) {
                           foodItemProvider.foods[index] = updatedFood['name'];

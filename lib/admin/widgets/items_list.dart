@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../core/constants/route_names.dart';
 import '../../models/catagory_model.dart';
 import '../../models/food_model.dart';
-part '../viewmodels/show_edit_category.dart';
+part 'show_edit_category.dart';
 
 class ItemsList extends StatefulWidget {
   const ItemsList({super.key});

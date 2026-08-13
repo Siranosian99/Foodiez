@@ -72,7 +72,7 @@ class _LoginSignupState extends State<LoginSignup> {
 
             return connected
                 ? check
-                    ? const Catagories()
+                    ? const Categories()
                     : Padding(
                         padding: const EdgeInsets.all(10.0),
                         child: Column(

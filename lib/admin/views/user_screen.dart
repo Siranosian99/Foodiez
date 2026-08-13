@@ -11,7 +11,7 @@ import '../widgets/buildPasswordField.dart';
 import '../widgets/buildPasswordRow.dart';
 import '../widgets/buildRow.dart';
 import '../widgets/build_textField.dart';
-part '../viewmodels/edit_user_dialog.dart';
+part '../widgets/edit_user_dialog.dart';
 
 class UserListScreen extends StatefulWidget {
   const UserListScreen({super.key});

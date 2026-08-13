@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodiez/user/viewmodels/admin_crud_provider.dart';
+import 'package:foodiez/admin/viewmodels/admin_crud_provider.dart';
 import 'package:foodiez/user/viewmodels/auth_provider.dart';
 import 'package:foodiez/user/viewmodels/navigator_method.dart';
 import 'package:foodiez/user/widgets/login_button.dart';

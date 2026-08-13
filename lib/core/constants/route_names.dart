@@ -1,6 +1,6 @@
 class RouteNames {
   static const login = "Login";
-  static const catagories = "Catagories";
+  static const catagories = "Categories";
   static const insideCatagories = "Inside Catgories";
   static const bascket = "Bascket";
   static const checkOut="CheckoutScreen";

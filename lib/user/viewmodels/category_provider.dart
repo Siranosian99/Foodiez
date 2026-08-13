@@ -21,18 +21,18 @@ class CategoryProvider  extends ChangeNotifier{
    // }
    Future<void> addCategory(String name, String image,String menuId) async {
      await repository.addCategory(name, image,menuId);
-     notifyListeners();
+     fetchAllCategories();
    }
 
    Future<void> updateCategory(
        int index, String name, String imageUrl, String key) async {
      await repository.updateCategory(index, name, imageUrl, key);
-     notifyListeners();
+     fetchAllCategories();
    }
 
    Future<void> deleteCategory(int index) async {
      await repository.deleteCategory(index);
-     notifyListeners();
+   fetchAllCategories();
    }
 
 
