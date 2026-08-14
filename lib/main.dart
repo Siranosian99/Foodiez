@@ -28,6 +28,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'admin/views/panel_menu.dart';
 import 'app_route.dart';
+import 'core/map/map_layer.dart';
 import 'core/notification_manager/notification_shower.dart';
 import 'firebase/category_crud/category_crud.dart';
 
@@ -88,7 +89,7 @@ class Foodiez extends StatelessWidget {
         textTheme: GoogleFonts.poppinsTextTheme(),
       ),
       debugShowCheckedModeBanner: false,
-      home: LoginSignup(),
+      home: MapLayer(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }

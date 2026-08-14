@@ -34,19 +34,17 @@ class FoodModel {
     return data;
   }
 
-  factory FoodModel.fromMap(
-    Map<dynamic, dynamic> mapData,
-  ) {
+  factory FoodModel.fromMap(Map<String, dynamic> mapData) {
     return FoodModel(
-      foodId:mapData['foodId'],
-      description: mapData['description'],
-      discount: mapData['discount'],
-      image: mapData['image'],
-      menuId: mapData['menuId'],
-      name: mapData['name'],
-      price: mapData['price'],
-      keys: mapData['keys'],
-      count: mapData['count'],
+      foodId: mapData['foodId']?.toString() ?? '',
+      description: mapData['description']?.toString() ?? '',
+      discount: mapData['discount']?.toString() ?? '',
+      image: mapData['image']?.toString() ?? '',
+      menuId: mapData['menuId']?.toString() ?? '',
+      name: mapData['name']?.toString() ?? '',
+      price: mapData['price']?.toString() ?? '',
+      keys: mapData['keys']?.toString() ?? '',
+      count: mapData['count'] ?? 0,
     );
   }
 
