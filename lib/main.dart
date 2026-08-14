@@ -88,7 +88,7 @@ class Foodiez extends StatelessWidget {
         textTheme: GoogleFonts.poppinsTextTheme(),
       ),
       debugShowCheckedModeBanner: false,
-      home: AdminPanel(),
+      home: LoginSignup(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }

@@ -22,7 +22,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.foodiez"
-        minSdkVersion 24
+        minSdkVersion 26
         multiDexEnabled true
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -48,4 +48,5 @@ dependencies {
     implementation 'com.google.firebase:firebase-analytics'
     implementation 'com.google.firebase:firebase-functions'
     implementation 'com.android.support:multidex:1.0.3'
+    implementation 'com.yandex.android:maps.mobile:4.39.1-full'
 }

@@ -54,11 +54,11 @@ class AppRouter {
           builder: (_) => const SignUpScreen(),
           settings: settings,
         );
-      case RouteNames.locationPicker:
-        return MaterialPageRoute(
-          builder: (_) => SelectLocation(),
-          settings: settings,
-        );
+      // case RouteNames.locationPicker:
+      //   return MaterialPageRoute(
+      //     builder: (_) => SelectLocation(),
+      //     settings: settings,
+      //   );
       case RouteNames.adminLogin:
         return MaterialPageRoute(
           builder: (_) => AdminLogin(),
