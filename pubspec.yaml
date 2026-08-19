@@ -88,6 +88,7 @@ flutter:
      - assets/images/no.png
      - assets/images/noWifi.png
      - assets/images/oops.png
+     - assets/images/location_marker.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
