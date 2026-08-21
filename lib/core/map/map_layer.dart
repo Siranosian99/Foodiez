@@ -16,7 +16,6 @@ class MapLayer extends StatefulWidget {
 class _MapLayerState extends State<MapLayer> {
   YandexMapController? controller;
   final TextEditingController searchController = TextEditingController();
-Search
   final MapObjectId targetMapObjectId = const MapObjectId('target_placemark');
 
   // static const Point _point = Point(latitude: 45.0382, longitude: 40.0691);
