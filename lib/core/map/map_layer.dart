@@ -22,6 +22,8 @@ class _MapLayerState extends State<MapLayer> {
   final animation =
       const MapAnimation(type: MapAnimationType.smooth, duration: 1.0);
   Point? userPoint;
+  List<SuggestItem> searchResults = [];
+  bool isSearching = false;
 
   // final List<MapObject> mapObjects = [
   //   PlacemarkMapObject(   mapId: const MapObjectId('restaurant'),
@@ -39,6 +41,98 @@ class _MapLayerState extends State<MapLayer> {
       userPoint = point;
     });
   }
+
+  Future<void> suggest(String query) async {
+    print('Suggest query: $query');
+    try {
+      final resultWithSession = await YandexSuggest.getSuggestions(
+          text: query,
+          boundingBox: const BoundingBox(
+            northEast: Point(
+              latitude: 41.3,
+              longitude: 46.7,
+            ),
+            southWest: Point(
+              latitude: 38.8,
+              longitude: 43.4,
+            ),
+          ),
+          suggestOptions: SuggestOptions(
+            suggestType: SuggestType.geo,
+            suggestWords: true,
+            userPosition: userPoint,
+          ));
+      final SuggestSession searchSession = resultWithSession.$1;
+
+      final SuggestSessionResult response = await resultWithSession.$2;
+
+      if (!mounted) return;
+
+      setState(() {
+        isSearching = false;
+
+        if (response.error != null) {
+          print('Search error: ${response.error}');
+          searchResults = [];
+        } else {
+          searchResults = response.items!;
+        }
+      });
+    } catch (e) {
+      print('Search exception: $e');
+
+      if (!mounted) return;
+
+      setState(() {
+        isSearching = false;
+        searchResults = [];
+      });
+    }
+    //
+    // await Navigator.push(
+    //     context,
+    //     MaterialPageRoute(
+    //         builder: (BuildContext context) => _SessionPage(query, resultWithSession.$1, resultWithSession.$2)
+    //     )
+    // );
+  }
+  Future<void> selectSearchResult(SuggestItem result) async {
+    if (result.geometry.isEmpty) {
+      return;
+    }
+
+    Point? point;
+
+    for (final geometry in result.geometry) {
+      if (geometry.point != null) {
+        point = geometry.point;
+        break;
+      }
+    }
+
+    if (point == null) {
+      return;
+    }
+
+    setState(() {
+      userPoint = point;
+
+      searchResults = [];
+
+      searchController.text = result.displayText ?? '';
+    });
+
+    await controller?.moveCamera(
+      animation: animation,
+      CameraUpdate.newCameraPosition(
+        CameraPosition(
+          target: point,
+          zoom: 16,
+        ),
+      ),
+    );
+  }
+
 
   @override
   void initState() {
@@ -104,30 +198,87 @@ class _MapLayerState extends State<MapLayer> {
           mode2DEnabled: false,
           nightModeEnabled: false,
         ),
-        Positioned(
-          top: 50,
-          left: 20,
-          right: 20,
-          child: Material(
-            elevation: 4,
-            borderRadius: BorderRadius.circular(12),
-            color: Colors.white,
-            child: TextField(
-              controller: searchController,
-              decoration: InputDecoration(
-                hintText: 'Search',
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
+        Padding(
+          padding: const EdgeInsets.only(top: 50.0, left: 25.0, right: 25.0),
+          child: Column(
+            children: [
+              Positioned(
+                top: 50,
+                left: 20,
+                right: 20,
+                child: Material(
+                  elevation: 4,
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 14,
+                  color: Colors.white,
+                  child: TextField(
+                    onChanged: (value) async {
+                      await suggest(value);
+                    },
+                    controller: searchController,
+                    decoration: InputDecoration(
+                      hintText: 'Search',
+                      prefixIcon: const Icon(Icons.search),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        vertical: 14,
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
+              searchResults.isNotEmpty
+                  ? Container(
+                      margin: const EdgeInsets.only(
+                        top: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: const [
+                          BoxShadow(
+                            blurRadius: 8,
+                            color: Colors.black26,
+                          ),
+                        ],
+                      ),
+                      constraints: const BoxConstraints(
+                        maxHeight: 300,
+                      ),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: searchResults.length,
+                        itemBuilder: (
+                          context,
+                          index,
+                        ) {
+                          final SuggestItem item = searchResults[index];
+
+                          return ListTile(
+                            leading: const Icon(
+                              Icons.location_on,
+                            ),
+                            title: Text(
+                              item.title ?? '',
+                            ),
+                            subtitle: Text(
+                              item.displayText ?? '',
+                            ),
+                            onTap: () {
+                              // selectSearchResult(
+                              //   item,
+                              // );
+                            },
+                          );
+                        },
+                      ),
+                    )
+                  : Text('2'),
+            ],
           ),
         ),
         Positioned(
@@ -149,7 +300,6 @@ class _MapLayerState extends State<MapLayer> {
             child: const Icon(Icons.my_location),
           ),
         ),
-
       ]),
     );
   }
