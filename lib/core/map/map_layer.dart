@@ -96,30 +96,13 @@ class _MapLayerState extends State<MapLayer> {
     //     )
     // );
   }
-  Future<void> selectSearchResult(SuggestItem result) async {
-    if (result.geometry.isEmpty) {
-      return;
-    }
-
-    Point? point;
-
-    for (final geometry in result.geometry) {
-      if (geometry.point != null) {
-        point = geometry.point;
-        break;
-      }
-    }
-
-    if (point == null) {
-      return;
-    }
+  Future<void> selectSuggestResult(SuggestItem result) async {
+    final Point point = result.props[5] as Point;
 
     setState(() {
       userPoint = point;
-
       searchResults = [];
-
-      searchController.text = result.displayText ?? '';
+      searchController.text = result.displayText;
     });
 
     await controller?.moveCamera(
@@ -132,7 +115,6 @@ class _MapLayerState extends State<MapLayer> {
       ),
     );
   }
-
 
   @override
   void initState() {
@@ -209,7 +191,7 @@ class _MapLayerState extends State<MapLayer> {
                 child: Material(
                   elevation: 4,
                   borderRadius: BorderRadius.circular(12),
-                  color: Colors.white,
+                  // color: Colors.white,
                   child: TextField(
                     onChanged: (value) async {
                       await suggest(value);
@@ -263,21 +245,21 @@ class _MapLayerState extends State<MapLayer> {
                               Icons.location_on,
                             ),
                             title: Text(
-                              item.title ?? '',
+                              item.title
                             ),
                             subtitle: Text(
-                              item.displayText ?? '',
+                              item.displayText ,
                             ),
                             onTap: () {
-                              // selectSearchResult(
-                              //   item,
-                              // );
+                              selectSuggestResult(
+                                item,
+                              );
                             },
                           );
                         },
                       ),
                     )
-                  : Text('2'),
+                  : Text(''),
             ],
           ),
         ),
