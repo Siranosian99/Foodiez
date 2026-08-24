@@ -26,8 +26,7 @@ extension PaymentsMethodExtension on PaymentsMethod {
 class CheckoutScreen extends StatefulWidget {
   final bool? isReady;
   final int? status;
-
-  CheckoutScreen({this.isReady, this.status});
+  CheckoutScreen({this.isReady, this.status,});
 
   @override
   State<CheckoutScreen> createState() => _CheckoutScreenState();
@@ -41,6 +40,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
   String selectedAddress = '';
   String errorMessage = '';
   bool cashChecker = false;
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   void dispose() {
@@ -58,7 +62,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
 
   @override
   Widget build(BuildContext context) {
-    final provider_food = context.watch<FoodProvider>();
+    final providerFood = context.watch<FoodProvider>();
     return Scaffold(
       appBar: AppBar(
         title: const Text("Checkout"),
@@ -76,7 +80,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
             ),
             const SizedBox(height: 8),
             DropdownButtonFormField<PaymentsMethod>(
-              value: selectedMethod,
+              initialValue: selectedMethod,
               items: [
                 DropdownMenuItem(
                   value: PaymentsMethod.Card,
@@ -97,7 +101,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                   if (selectedMethod == PaymentsMethod.Card) {
                     cashChecker = false;
                   } else if (selectedMethod == PaymentsMethod.Cash) {
-                      cashChecker = true;
+                    cashChecker = true;
                   }
                 });
               },
@@ -119,7 +123,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
               ),
             ),
             const SizedBox(height: 16),
-
 
             const Text(
               "Enter your address...",
@@ -146,7 +149,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
             ),
             const SizedBox(height: 16),
 
-
             const Text(
               "Amount to give courier",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -169,7 +171,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
               ],
             ),
             Text(
-              "Your Order Price:${provider_food.totalPrice} AMD ֏",
+              "Your Order Price:${providerFood.totalPrice} AMD ֏",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const Spacer(),
@@ -182,29 +184,39 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                   if (selectedMethod == PaymentsMethod.Cash) {
                     await context.read<RequestOrderProvider>().requestOrder(
                         comment.text,
-                        provider_food.totalPrice.toString(),
-                        provider_food.foodItems,
+                        providerFood.totalPrice.toString(),
+                        providerFood.foodItems,
                         provider_userAuth.user_name,
                         selectedAddress,
                         widget.isReady ?? false,
                         widget.status ?? 0);
                   } else if (selectedMethod == PaymentsMethod.Card) {
                     await paymentManager.makePayment(
-                        provider_food.totalPrice.toString(),
+                        providerFood.totalPrice.toString(),
                         context,
                         comment.text,
-                        provider_food.totalPrice.toString(),
-                        provider_food.foodItems,
+                        providerFood.totalPrice.toString(),
+                        providerFood.foodItems,
                         provider_userAuth.user_name,
                         selectedAddress,
                         widget.isReady ?? false,
                         widget.status ?? 0);
                   }
-                  await provider_food.clearCart();
+                  await providerFood.clearCart();
                   navigateAndShowSuccessMessage();
                 },
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  backgroundColor: Colors.black,
+                  foregroundColor: Colors.yellow,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 16,
+                    horizontal: 24,
+                  ),
+                  elevation: 4,
+                  shadowColor: Colors.yellow.withOpacity(0.3),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
                 child: const Text("Confirm"),
               ),

@@ -20,7 +20,7 @@ class _MapLayerState extends State<MapLayer> {
 
   // static const Point _point = Point(latitude: 45.0382, longitude: 40.0691);
   final animation =
-      const MapAnimation(type: MapAnimationType.smooth, duration: 1.0);
+  const MapAnimation(type: MapAnimationType.smooth, duration: 1.0);
   Point? userPoint;
   List<SuggestItem> searchResults = [];
   bool isSearching = false;
@@ -96,6 +96,7 @@ class _MapLayerState extends State<MapLayer> {
     //     )
     // );
   }
+
   Future<void> selectSuggestResult(SuggestItem result) async {
     final Point point = result.props[5] as Point;
 
@@ -158,19 +159,19 @@ class _MapLayerState extends State<MapLayer> {
           mapObjects: userPoint == null
               ? []
               : [
-                  PlacemarkMapObject(
-                    mapId: const MapObjectId('user_location'),
-                    point: userPoint!,
-                    icon: PlacemarkIcon.single(
-                      PlacemarkIconStyle(
-                        image: BitmapDescriptor.fromAssetImage(
-                          'assets/location_marker.png',
-                        ),
-                        scale: 0.8,
-                      ),
-                    ),
-                  )
-                ],
+            PlacemarkMapObject(
+              mapId: const MapObjectId('user_location'),
+              point: userPoint!,
+              icon: PlacemarkIcon.single(
+                PlacemarkIconStyle(
+                  image: BitmapDescriptor.fromAssetImage(
+                    'assets/location_marker.png',
+                  ),
+                  scale: 0.8,
+                ),
+              ),
+            )
+          ],
           mapType: MapType.map,
           tiltGesturesEnabled: true,
           zoomGesturesEnabled: true,
@@ -180,85 +181,88 @@ class _MapLayerState extends State<MapLayer> {
           mode2DEnabled: false,
           nightModeEnabled: false,
         ),
+        Center(
+          child: IconButton(
+              color: Colors.red,
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: const Text('Confirm Address'),
+                    content: Text('address'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Cancel'),
+                      ),
+                      ElevatedButton(
+                        onPressed: () => Navigator.pop(context, true),
+                        child: const Text('Confirm'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              icon: Icon(
+                Icons.location_pin,
+                size: 50,
+              )),
+        ),
         Padding(
           padding: const EdgeInsets.only(top: 50.0, left: 25.0, right: 25.0),
           child: Column(
             children: [
-              Positioned(
-                top: 50,
-                left: 20,
-                right: 20,
-                child: Material(
-                  elevation: 4,
-                  borderRadius: BorderRadius.circular(12),
-                  // color: Colors.white,
-                  child: TextField(
-                    onChanged: (value) async {
-                      await suggest(value);
-                    },
-                    controller: searchController,
-                    decoration: InputDecoration(
-                      hintText: 'Search',
-                      prefixIcon: const Icon(Icons.search),
-                      filled: true,
-                      fillColor: Colors.white,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: 14,
-                      ),
+              Material(
+                elevation: 4,
+                borderRadius: BorderRadius.circular(12),
+                color: Colors.white,
+                child: TextField(
+                  onChanged: (value) async {
+                    await suggest(value);
+                  },
+                  controller: searchController,
+                  decoration: InputDecoration(
+                    hintText: 'Search',
+                    prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: 20,
                     ),
                   ),
                 ),
               ),
               searchResults.isNotEmpty
-                  ? Container(
-                      margin: const EdgeInsets.only(
-                        top: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: const [
-                          BoxShadow(
-                            blurRadius: 8,
-                            color: Colors.black26,
-                          ),
-                        ],
-                      ),
-                      constraints: const BoxConstraints(
-                        maxHeight: 300,
-                      ),
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: searchResults.length,
-                        itemBuilder: (
-                          context,
-                          index,
-                        ) {
-                          final SuggestItem item = searchResults[index];
+                  ? ListView.builder(
+                padding: EdgeInsets.only(top: 12),
+                shrinkWrap: true,
+                itemCount: searchResults.length,
+                itemBuilder: (context,
+                    index,) {
+                  final SuggestItem item = searchResults[index];
 
-                          return ListTile(
-                            leading: const Icon(
-                              Icons.location_on,
-                            ),
-                            title: Text(
-                              item.title
-                            ),
-                            subtitle: Text(
-                              item.displayText ,
-                            ),
-                            onTap: () {
-                              selectSuggestResult(
-                                item,
-                              );
-                            },
-                          );
-                        },
+                  return Material(
+                    child: ListTile(
+                      leading: const Icon(
+                        Icons.location_on,
                       ),
-                    )
+                      title: Text(item.title),
+                      subtitle: Text(
+                        item.displayText,
+                      ),
+                      onTap: () {
+                        selectSuggestResult(
+                          item,
+                        );
+                      },
+                    ),
+                  );
+                },
+              )
                   : Text(''),
             ],
           ),

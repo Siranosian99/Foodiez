@@ -89,7 +89,7 @@ class Foodiez extends StatelessWidget {
         textTheme: GoogleFonts.poppinsTextTheme(),
       ),
       debugShowCheckedModeBanner: false,
-      home: MapLayer(),
+      home: LoginSignup(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }

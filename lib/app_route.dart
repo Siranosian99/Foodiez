@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foodiez/admin/views/fetched_food_data.dart';
 import 'package:foodiez/admin/views/login_screen.dart';
 import 'package:foodiez/admin/views/sign_up_screen.dart';
+import 'package:foodiez/core/map/map_layer.dart';
 import 'package:foodiez/user/views/catagories.dart';
 import 'package:foodiez/user/views/checkout_screen.dart';
 import 'package:foodiez/user/views/forget_password.dart';
@@ -53,11 +54,11 @@ class AppRouter {
           builder: (_) => const SignUpScreen(),
           settings: settings,
         );
-      // case RouteNames.locationPicker:
-      //   return MaterialPageRoute(
-      //     builder: (_) => SelectLocation(),
-      //     settings: settings,
-      //   );
+      case RouteNames.locationPicker:
+        return MaterialPageRoute(
+          builder: (_) => MapLayer(),
+          settings: settings,
+        );
       case RouteNames.adminLogin:
         return MaterialPageRoute(
           builder: (_) => AdminLogin(),
