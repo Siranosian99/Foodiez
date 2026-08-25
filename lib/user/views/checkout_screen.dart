@@ -180,13 +180,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () async {
-                  final provider_userAuth = context.read()<UserAuthProvider>();
+                  final providerUserAuth = context.read<UserAuthProvider>();
                   if (selectedMethod == PaymentsMethod.Cash) {
                     await context.read<RequestOrderProvider>().requestOrder(
                         comment.text,
                         providerFood.totalPrice.toString(),
                         providerFood.foodItems,
-                        provider_userAuth.user_name,
+                        providerUserAuth.user_name,
                         selectedAddress,
                         widget.isReady ?? false,
                         widget.status ?? 0);
@@ -197,7 +197,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                         comment.text,
                         providerFood.totalPrice.toString(),
                         providerFood.foodItems,
-                        provider_userAuth.user_name,
+                        providerUserAuth.user_name,
                         selectedAddress,
                         widget.isReady ?? false,
                         widget.status ?? 0);

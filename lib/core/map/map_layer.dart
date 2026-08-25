@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator_platform_interface/src/models/position.dart';
 import 'package:yandex_mapkit/yandex_mapkit.dart';
 
+import '../constants/route_names.dart';
 import 'convert_long_lat/convert_address.dart';
 import 'get_loaction/get_current_location.dart';
 
@@ -20,9 +21,10 @@ class _MapLayerState extends State<MapLayer> {
 
   // static const Point _point = Point(latitude: 45.0382, longitude: 40.0691);
   final animation =
-  const MapAnimation(type: MapAnimationType.smooth, duration: 1.0);
+      const MapAnimation(type: MapAnimationType.smooth, duration: 1.0);
   Point? userPoint;
   List<SuggestItem> searchResults = [];
+  String selectedAddress='';
   bool isSearching = false;
 
   // final List<MapObject> mapObjects = [
@@ -40,6 +42,21 @@ class _MapLayerState extends State<MapLayer> {
     setState(() {
       userPoint = point;
     });
+  }
+
+  Future<void> markerLocation(CameraPosition cameraPosition)async  {
+    final position = cameraPosition.target;
+
+    selectedAddress=await  getAddressFromPoint(position) ?? '';
+    print('------------------$selectedAddress');
+    // final Point point = Point(
+    //   latitude: position.latitude,
+    //   longitude: position.longitude,
+    // );
+    // if (!mounted) return;
+    // setState(() {
+    //   userPoint = point;
+    // });
   }
 
   Future<void> suggest(String query) async {
@@ -62,7 +79,6 @@ class _MapLayerState extends State<MapLayer> {
             suggestWords: true,
             userPosition: userPoint,
           ));
-      final SuggestSession searchSession = resultWithSession.$1;
 
       final SuggestSessionResult response = await resultWithSession.$2;
 
@@ -128,6 +144,13 @@ class _MapLayerState extends State<MapLayer> {
     return Scaffold(
       body: Stack(children: [
         YandexMap(
+          onCameraPositionChanged: (
+            CameraPosition cameraPosition,
+            CameraUpdateReason reason,
+            bool finished,
+          ) async {
+            await markerLocation(cameraPosition);
+          },
           onMapCreated: (YandexMapController value) async {
             controller = value;
 
@@ -151,27 +174,27 @@ class _MapLayerState extends State<MapLayer> {
               ),
             ),
           ),
-          onMapTap: (Point point) async {
-            print(point.longitude);
-            print(point.latitude);
-            await getAddressFromPoint(point);
-          },
-          mapObjects: userPoint == null
-              ? []
-              : [
-            PlacemarkMapObject(
-              mapId: const MapObjectId('user_location'),
-              point: userPoint!,
-              icon: PlacemarkIcon.single(
-                PlacemarkIconStyle(
-                  image: BitmapDescriptor.fromAssetImage(
-                    'assets/location_marker.png',
-                  ),
-                  scale: 0.8,
-                ),
-              ),
-            )
-          ],
+          // onMapTap: (Point point) async {
+          //   print(point.longitude);
+          //   print(point.latitude);
+          //   await getAddressFromPoint(point);
+          // },
+          // mapObjects: userPoint == null
+          //     ? []
+          //     : [
+          //   PlacemarkMapObject(
+          //     mapId: const MapObjectId('user_location'),
+          //     point: userPoint!,
+          //     icon: PlacemarkIcon.single(
+          //       PlacemarkIconStyle(
+          //         image: BitmapDescriptor.fromAssetImage(
+          //           'assets/location_marker.png',
+          //         ),
+          //         scale: 0.8,
+          //       ),
+          //     ),
+          //   )
+          // ],
           mapType: MapType.map,
           tiltGesturesEnabled: true,
           zoomGesturesEnabled: true,
@@ -188,7 +211,7 @@ class _MapLayerState extends State<MapLayer> {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
-                    title: const Text('Confirm Address'),
+                    title: const Text('Confirm Delivery Address'),
                     content: Text('address'),
                     actions: [
                       TextButton(
@@ -238,31 +261,33 @@ class _MapLayerState extends State<MapLayer> {
               ),
               searchResults.isNotEmpty
                   ? ListView.builder(
-                padding: EdgeInsets.only(top: 12),
-                shrinkWrap: true,
-                itemCount: searchResults.length,
-                itemBuilder: (context,
-                    index,) {
-                  final SuggestItem item = searchResults[index];
+                      padding: EdgeInsets.only(top: 12),
+                      shrinkWrap: true,
+                      itemCount: searchResults.length,
+                      itemBuilder: (
+                        context,
+                        index,
+                      ) {
+                        final SuggestItem item = searchResults[index];
 
-                  return Material(
-                    child: ListTile(
-                      leading: const Icon(
-                        Icons.location_on,
-                      ),
-                      title: Text(item.title),
-                      subtitle: Text(
-                        item.displayText,
-                      ),
-                      onTap: () {
-                        selectSuggestResult(
-                          item,
+                        return Material(
+                          child: ListTile(
+                            leading: const Icon(
+                              Icons.location_on,
+                            ),
+                            title: Text(item.title),
+                            subtitle: Text(
+                              item.displayText,
+                            ),
+                            onTap: () {
+                              selectSuggestResult(
+                                item,
+                              );
+                            },
+                          ),
                         );
                       },
-                    ),
-                  );
-                },
-              )
+                    )
                   : Text(''),
             ],
           ),
@@ -275,15 +300,56 @@ class _MapLayerState extends State<MapLayer> {
               if (controller == null || userPoint == null) {
                 return;
               }
+
               await controller!.moveCamera(
-                  animation: animation,
-                  CameraUpdate.newCameraPosition(CameraPosition(
+                animation: animation,
+                CameraUpdate.newCameraPosition(
+                  CameraPosition(
                     target: userPoint!,
                     zoom: 15,
-                  )));
+                  ),
+                ),
+              );
             },
+            backgroundColor: Colors.amber,
+            foregroundColor: Colors.black,
+            elevation: 6,
             shape: const CircleBorder(),
-            child: const Icon(Icons.my_location),
+            child: const Icon(
+              Icons.my_location,
+              size: 24,
+            ),
+          ),
+        ),
+        Positioned(
+          left: 16,
+          bottom: 20,
+          child: ElevatedButton(
+            onPressed: () {
+              Navigator.pop(
+                context,
+                "ss",
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.amber,
+              foregroundColor: Colors.black,
+              elevation: 5,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 18,
+                vertical: 13,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text(
+              'Select This Location',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ),
       ]),

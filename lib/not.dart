@@ -24,12 +24,22 @@ class _MapLayerState extends State<MapLayer> {
     duration: 1.0,
   );
 
-  Point? userPoint;
+  // Kullanıcının gerçek GPS konumu
+  Point? currentLocation;
 
-  // Search sonuçları
-  List<SearchItem> searchResults = [];
+  // Ortadaki marker'ın seçtiği konum
+  Point? selectedPoint;
+
+  // Marker'ın bulunduğu noktadaki adres
+  String selectedAddress = '';
+
+  List<SuggestItem> searchResults = [];
 
   bool isSearching = false;
+
+  // --------------------------------------------------
+  // CURRENT LOCATION
+  // --------------------------------------------------
 
   Future<void> getLocation() async {
     final Position position = await determinePosition();
@@ -42,15 +52,16 @@ class _MapLayerState extends State<MapLayer> {
     if (!mounted) return;
 
     setState(() {
-      userPoint = point;
+      currentLocation = point;
+      selectedPoint = point;
     });
   }
 
-  // =========================
-  // SEARCH
-  // =========================
+  // --------------------------------------------------
+  // SEARCH / SUGGEST
+  // --------------------------------------------------
 
-  Future<void> searchAddress(String query) async {
+  Future<void> suggest(String query) async {
     if (query.trim().isEmpty) {
       setState(() {
         searchResults = [];
@@ -63,30 +74,28 @@ class _MapLayerState extends State<MapLayer> {
     });
 
     try {
-      final result = await YandexSearch.searchByText(
-        searchText: query,
-
-        geometry: Geometry.fromPoint(
-          userPoint ??
-              const Point(
-                latitude: 40.1792,
-                longitude: 44.4991,
-              ),
+      final resultWithSession =
+      await YandexSuggest.getSuggestions(
+        text: query,
+        boundingBox: const BoundingBox(
+          northEast: Point(
+            latitude: 41.3,
+            longitude: 46.7,
+          ),
+          southWest: Point(
+            latitude: 38.8,
+            longitude: 43.4,
+          ),
         ),
-
-        searchOptions: const SearchOptions(
-          searchType: SearchType.geo,
-          resultPageSize: 10,
-          geometry: true,
+        suggestOptions: SuggestOptions(
+          suggestType: SuggestType.geo,
+          suggestWords: true,
+          userPosition: currentLocation,
         ),
       );
 
-      // 4.3.0:
-      // result = (SearchSession, Future<SearchSessionResult>)
-
-      final SearchSession searchSession = result.$1;
-
-      final SearchSessionResult response = await result.$2;
+      final SuggestSessionResult response =
+      await resultWithSession.$2;
 
       if (!mounted) return;
 
@@ -94,10 +103,9 @@ class _MapLayerState extends State<MapLayer> {
         isSearching = false;
 
         if (response.error != null) {
-          print('Search error: ${response.error}');
           searchResults = [];
         } else {
-          searchResults = response.items!;
+          searchResults = response.items ?? [];
         }
       });
     } catch (e) {
@@ -112,34 +120,19 @@ class _MapLayerState extends State<MapLayer> {
     }
   }
 
-  // =========================
+  // --------------------------------------------------
   // SELECT SEARCH RESULT
-  // =========================
+  // --------------------------------------------------
 
-  Future<void> selectSearchResult(SearchItem result) async {
-    if (result.geometry.isEmpty) {
-      return;
-    }
-
-    Point? point;
-
-    for (final geometry in result.geometry) {
-      if (geometry.point != null) {
-        point = geometry.point;
-        break;
-      }
-    }
-
-    if (point == null) {
-      return;
-    }
+  Future<void> selectSuggestResult(
+      SuggestItem result,
+      ) async {
+    final Point point = result.props[5] as Point;
 
     setState(() {
-      userPoint = point;
-
+      selectedPoint = point;
       searchResults = [];
-
-      searchController.text = result.name ?? '';
+      searchController.text = result.displayText;
     });
 
     await controller?.moveCamera(
@@ -153,19 +146,109 @@ class _MapLayerState extends State<MapLayer> {
     );
   }
 
+  // --------------------------------------------------
+  // CAMERA MOVED
+  // --------------------------------------------------
+
+  Future<void> onCameraChanged(
+      CameraPosition cameraPosition,
+      bool finished,
+      ) async {
+    if (!finished) return;
+
+    final Point point = cameraPosition.target;
+
+    setState(() {
+      selectedPoint = point;
+    });
+
+    try {
+      final address = await getAddressFromPoint(point);
+
+      if (!mounted) return;
+
+      setState(() {
+        selectedAddress = address!;
+      });
+    } catch (e) {
+      print('Address error: $e');
+    }
+  }
+
+  // --------------------------------------------------
+  // CONFIRM LOCATION
+  // --------------------------------------------------
+
+  Future<void> confirmLocation() async {
+    if (selectedPoint == null) {
+      return;
+    }
+
+    // Kameranın ortasındaki noktanın adresini al
+    final address =
+    await getAddressFromPoint(selectedPoint!);
+
+    if (!mounted) return;
+
+    setState(() {
+      selectedAddress = address!;
+    });
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text(
+            'Confirm Delivery Address',
+          ),
+          content: Text(
+            selectedAddress.isEmpty
+                ? 'Address not found'
+                : selectedAddress,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context);
+
+                // Önceki sayfaya seçilen bilgileri gönder
+                Navigator.pop(
+                  context,
+                  {
+                    'point': selectedPoint,
+                    'address': selectedAddress,
+                  },
+                );
+              },
+              child: const Text('Confirm'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
-
     getLocation();
   }
 
   @override
   void dispose() {
     searchController.dispose();
-
     super.dispose();
   }
+
+  // --------------------------------------------------
+  // BUILD
+  // --------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
@@ -173,12 +256,13 @@ class _MapLayerState extends State<MapLayer> {
       body: Stack(
         children: [
 
-          // =========================
+          // ============================================
           // MAP
-          // =========================
+          // ============================================
 
           YandexMap(
-            onMapCreated: (YandexMapController value) async {
+            onMapCreated:
+                (YandexMapController value) async {
               controller = value;
 
               await controller!.toggleUserLayer(
@@ -203,39 +287,23 @@ class _MapLayerState extends State<MapLayer> {
               ),
             ),
 
-            onMapTap: (Point point) async {
-              print(
-                'Longitude: ${point.longitude}',
-              );
+            // ÖNEMLİ:
+            // Artık onMapTap kullanmıyoruz.
+            //
+            // Kullanıcı haritayı sürüklüyor.
+            // Harita durduğu zaman kameranın
+            // center Point'ini alıyoruz.
 
-              print(
-                'Latitude: ${point.latitude}',
+            onCameraPositionChanged: (
+                CameraPosition cameraPosition,
+                CameraUpdateReason reason,
+                bool finished,
+                ) async {
+              await onCameraChanged(
+                cameraPosition,
+                finished,
               );
-
-              await getAddressFromPoint(point);
             },
-
-            mapObjects: userPoint == null
-                ? []
-                : [
-              PlacemarkMapObject(
-                mapId: const MapObjectId(
-                  'user_location',
-                ),
-
-                point: userPoint!,
-
-                icon: PlacemarkIcon.single(
-                  PlacemarkIconStyle(
-                    image:
-                    BitmapDescriptor.fromAssetImage(
-                      'assets/location_marker.png',
-                    ),
-                    scale: 0.8,
-                  ),
-                ),
-              ),
-            ],
 
             mapType: MapType.map,
 
@@ -243,52 +311,53 @@ class _MapLayerState extends State<MapLayer> {
             zoomGesturesEnabled: true,
             rotateGesturesEnabled: true,
             scrollGesturesEnabled: true,
+
             fastTapEnabled: false,
             mode2DEnabled: false,
             nightModeEnabled: false,
           ),
 
-          // =========================
-          // SEARCH
-          // =========================
+          // ============================================
+          // CENTER MARKER
+          // ============================================
+
+          const Center(
+            child: Icon(
+              Icons.location_pin,
+              size: 50,
+              color: Colors.red,
+            ),
+          ),
+
+          // ============================================
+          // SEARCH BAR
+          // ============================================
 
           Positioned(
             top: 50,
-            left: 20,
-            right: 20,
+            left: 25,
+            right: 25,
             child: Column(
               children: [
 
                 Material(
                   elevation: 4,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius:
+                  BorderRadius.circular(12),
                   color: Colors.white,
 
                   child: TextField(
                     controller: searchController,
 
-                    onChanged: searchAddress,
+                    onChanged: (value) async {
+                      await suggest(value);
+                    },
 
                     decoration: InputDecoration(
                       hintText: 'Search',
 
-                      prefixIcon: const Icon(
-                        Icons.search,
-                      ),
-
-                      suffixIcon: isSearching
-                          ? const Padding(
-                        padding: EdgeInsets.all(12),
-                        child: SizedBox(
-                          width: 18,
-                          height: 18,
-                          child:
-                          CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        ),
-                      )
-                          : null,
+                      prefixIcon:
+                      const Icon(Icons.search),
 
                       filled: true,
                       fillColor: Colors.white,
@@ -301,28 +370,30 @@ class _MapLayerState extends State<MapLayer> {
 
                       contentPadding:
                       const EdgeInsets.symmetric(
-                        vertical: 14,
+                        vertical: 20,
                       ),
                     ),
                   ),
                 ),
 
-                // =========================
-                // RESULTS
-                // =========================
+                // ======================================
+                // SEARCH RESULTS
+                // ======================================
 
                 if (searchResults.isNotEmpty)
                   Container(
-                    margin: const EdgeInsets.only(
-                      top: 8,
+                    margin:
+                    const EdgeInsets.only(top: 8),
+
+                    constraints:
+                    const BoxConstraints(
+                      maxHeight: 300,
                     ),
 
                     decoration: BoxDecoration(
                       color: Colors.white,
-
                       borderRadius:
                       BorderRadius.circular(12),
-
                       boxShadow: const [
                         BoxShadow(
                           blurRadius: 8,
@@ -331,21 +402,15 @@ class _MapLayerState extends State<MapLayer> {
                       ],
                     ),
 
-                    constraints: const BoxConstraints(
-                      maxHeight: 300,
-                    ),
-
                     child: ListView.builder(
                       shrinkWrap: true,
 
                       itemCount:
                       searchResults.length,
 
-                      itemBuilder: (
-                          context,
-                          index,
-                          ) {
-                        final SearchItem item =
+                      itemBuilder:
+                          (context, index) {
+                        final SuggestItem item =
                         searchResults[index];
 
                         return ListTile(
@@ -354,15 +419,15 @@ class _MapLayerState extends State<MapLayer> {
                           ),
 
                           title: Text(
-                            item.name ?? '',
+                            item.title,
                           ),
 
                           subtitle: Text(
-                            item.name ?? '',
+                            item.displayText,
                           ),
 
                           onTap: () {
-                            selectSearchResult(
+                            selectSuggestResult(
                               item,
                             );
                           },
@@ -374,27 +439,67 @@ class _MapLayerState extends State<MapLayer> {
             ),
           ),
 
-          // =========================
-          // CURRENT LOCATION
-          // =========================
+          // ============================================
+          // CONFIRM BUTTON
+          // ============================================
+
+          Positioned(
+            left: 25,
+            right: 25,
+            bottom: 30,
+            child: ElevatedButton(
+              onPressed: selectedPoint == null
+                  ? null
+                  : confirmLocation,
+
+              style: ElevatedButton.styleFrom(
+                padding:
+                const EdgeInsets.symmetric(
+                  vertical: 16,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius:
+                  BorderRadius.circular(12),
+                ),
+              ),
+
+              child: const Text(
+                'Set this location',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+
+          // ============================================
+          // MY LOCATION
+          // ============================================
 
           Positioned(
             right: 16,
-            bottom: 20,
-
+            bottom: 100,
             child: FloatingActionButton(
               onPressed: () async {
                 if (controller == null ||
-                    userPoint == null) {
+                    currentLocation == null) {
                   return;
                 }
+
+                setState(() {
+                  selectedPoint =
+                      currentLocation;
+                });
 
                 await controller!.moveCamera(
                   animation: animation,
 
-                  CameraUpdate.newCameraPosition(
+                  CameraUpdate
+                      .newCameraPosition(
                     CameraPosition(
-                      target: userPoint!,
+                      target:
+                      currentLocation!,
                       zoom: 15,
                     ),
                   ),
