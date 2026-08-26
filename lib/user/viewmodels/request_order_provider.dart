@@ -11,6 +11,7 @@ class RequestOrderProvider  extends ChangeNotifier {
   RequestOrderProvider(this.repository);
   List<RequestModel> orders = [];
   List<Map<String, dynamic>> previousOrders=[];
+  bool isLoading=false;
   Future<void> requestOrder(
       String comment,
       String totalPrice,
@@ -19,14 +20,26 @@ class RequestOrderProvider  extends ChangeNotifier {
       String address,
       bool isReady,
       int status) async {
-    await repository.requestOrder(
-        comment, totalPrice, orderedFoodList, name, address, isReady, status);
-    await NotificationService.sendNotification(
-      GetToken.token,
-      "Your New Order is Confirmed",
-      "Hello $name, your order of $totalPrice֏ has been confirmed!",
-    );
-  }
+    isLoading=true;
+    notifyListeners();
+try {
+  await repository.requestOrder(
+      comment,
+      totalPrice,
+      orderedFoodList,
+      name,
+      address,
+      isReady,
+      status);
+  await NotificationService.sendNotification(
+    GetToken.token,
+    "Your New Order is Confirmed",
+    "Hello $name, your order of $totalPrice֏ has been confirmed!",
+  );
+}  finally {
+  isLoading = false;
+  notifyListeners();
+}}
 
   Future<List<RequestModel>> fetchOrders() async {
     orders = await repository.fetchOrders();

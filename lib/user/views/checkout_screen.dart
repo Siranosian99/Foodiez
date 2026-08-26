@@ -26,7 +26,7 @@ extension PaymentsMethodExtension on PaymentsMethod {
 class CheckoutScreen extends StatefulWidget {
   final bool? isReady;
   final int? status;
-  CheckoutScreen({this.isReady, this.status,});
+  const CheckoutScreen({super.key, this.isReady, this.status,});
 
   @override
   State<CheckoutScreen> createState() => _CheckoutScreenState();
@@ -62,6 +62,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
 
   @override
   Widget build(BuildContext context) {
+    final requestOrderProvider = context.watch<RequestOrderProvider>();
     final providerFood = context.watch<FoodProvider>();
     return Scaffold(
       appBar: AppBar(
@@ -182,7 +183,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                 onPressed: () async {
                   final providerUserAuth = context.read<UserAuthProvider>();
                   if (selectedMethod == PaymentsMethod.Cash) {
-                    await context.read<RequestOrderProvider>().requestOrder(
+                    await requestOrderProvider.requestOrder(
                         comment.text,
                         providerFood.totalPrice.toString(),
                         providerFood.foodItems,
@@ -201,6 +202,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                         selectedAddress,
                         widget.isReady ?? false,
                         widget.status ?? 0);
+
                   }
                   await providerFood.clearCart();
                   navigateAndShowSuccessMessage();
@@ -218,7 +220,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                child: const Text("Confirm"),
+                child: requestOrderProvider.isLoading? const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                  ),
+                ):const Text("Confirm"),
               ),
             ),
           ],
