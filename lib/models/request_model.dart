@@ -13,6 +13,7 @@ class RequestModel {
   final String total;
   final Timestamp orderDate;
   final bool isReady;
+  final int amountToPay;
 
   RequestModel({
     this.status=0,
@@ -24,6 +25,7 @@ class RequestModel {
     required this.uid,
     required this.comment,
     required this.total,
+    required this.amountToPay,
     this.isReady = false,
   });
 
@@ -32,6 +34,7 @@ class RequestModel {
   // copyWith method to update isReady
   RequestModel copyWith({bool? isReady}) {
     return RequestModel(
+      amountToPay: amountToPay,
       orderId: orderId,
       orderDate: orderDate,
       address: address,
@@ -45,6 +48,7 @@ class RequestModel {
   }  // Converts RequestModel to Map
   Map<String, dynamic> toMap() {
     return {
+      'amountToPay':amountToPay,
       'status':status,
       'orderId': orderId,
       'address': address,
@@ -61,6 +65,7 @@ class RequestModel {
   // Creates a RequestModel from a Map
   factory RequestModel.fromMap(Map<String, dynamic> mapData) {
     return RequestModel(
+        amountToPay:mapData['amountToPay'],
         status: mapData['status'],
         orderId: mapData['orderId'],
         orderDate: mapData['orderDate'],
@@ -78,6 +83,7 @@ class RequestModel {
 
   Map<String, dynamic> toJson() {
     return {
+      'amountToPay':amountToPay,
       'status':status,
       'orderId': orderId,
       'orderDate': orderDate,

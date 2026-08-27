@@ -16,9 +16,9 @@ class RequestOrderRepository {
       String name,
       String address,
       bool isReady,
-      int status) async {
+      int status,int amountToPay) async {
     await ordersCrud.requestOrder(
-        comment, totalPrice, orderedFoodList, name, address, isReady, status);
+        comment, totalPrice, orderedFoodList, name, address, isReady, status,amountToPay);
     await NotificationService.sendNotification(
       GetToken.token,
       "Your New Order is Confirmed",

@@ -19,7 +19,8 @@ class RequestOrderProvider  extends ChangeNotifier {
       String name,
       String address,
       bool isReady,
-      int status) async {
+      int status,
+      int amountPay) async {
     isLoading=true;
     notifyListeners();
 try {
@@ -30,7 +31,7 @@ try {
       name,
       address,
       isReady,
-      status);
+      status,amountPay);
   await NotificationService.sendNotification(
     GetToken.token,
     "Your New Order is Confirmed",

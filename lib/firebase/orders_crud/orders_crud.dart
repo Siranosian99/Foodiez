@@ -44,6 +44,7 @@ class OrdersCrud {
         // Ensure foodList is a List<Map<String, dynamic>>
 
         return RequestModel(
+          amountToPay: doc['amountToPay'],
             orderId: doc['orderId'],
             orderDate: doc['orderDate'],
             address: doc['address'],
@@ -69,7 +70,8 @@ class OrdersCrud {
       String name,
       String address,
       bool isReady,
-      int status) async {
+      int status,
+      int amountPay) async {
     try {
       if (user == null) {
         print("NO USER");
@@ -94,6 +96,7 @@ class OrdersCrud {
 
       // Create the RequestModel
       RequestModel request = RequestModel(
+          amountToPay: amountPay,
           orderId: orderId,
           orderDate: Timestamp.now(),
           address: address,

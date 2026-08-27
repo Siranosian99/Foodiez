@@ -54,7 +54,7 @@ class PaymentManager {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Paid successfully")),
       );
-      context.read<RequestOrderProvider>().requestOrder(comment,totalPrice.toString(),orderedFoodList,name, address,isReady,status);
+      context.read<RequestOrderProvider>().requestOrder(comment,totalPrice.toString(),orderedFoodList,name, address,isReady,status,12);
       paymentIntent = null;
     } on StripeException catch (e) {
       // If any error comes during payment
