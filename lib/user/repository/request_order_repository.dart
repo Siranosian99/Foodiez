@@ -31,7 +31,7 @@ class RequestOrderRepository {
 
   }
 
-  Future<List<Map<String, dynamic>>> fetchOrdersWithId()async{
+  Future<List<RequestModel>> fetchOrdersWithId()async{
    return await ordersCrud.fetchDataByUid();
   }
 

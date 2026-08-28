@@ -123,28 +123,28 @@ class OrdersCrud {
     }
   }
 
-  Future<List<Map<String, dynamic>>> fetchDataByUid() async {
+  Future<List<RequestModel>> fetchDataByUid() async {
     try {
+      List<RequestModel> ord=[];
       User? user = FirebaseAuth.instance.currentUser;
       if (user == null) {
         print("No user is logged in.");
         return [];
       }
 
-      // Query Firestore for documents where 'uid' matches the current user's UID
-      QuerySnapshot querySnapshot = await FirebaseFirestore.instance
+      final snapshot = await FirebaseFirestore.instance
           .collection('Request')
           .where('uid', isEqualTo: user.uid)
           .get();
 
-      // Loop through the documents and update the requestData list
-      List<Map<String, dynamic>> fetchedData = [];
-      for (var doc in querySnapshot.docs) {
-        fetchedData.add(doc.data() as Map<String, dynamic>);
-      }
+
+      final data = snapshot.docs.map((doc) {
+        return RequestModel.fromJson(doc.data());
+      }).toList();
 
 
-       return fetchedData;
+
+       return data;
 
 
     } catch (e) {

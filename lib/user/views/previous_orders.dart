@@ -1,8 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+
 import 'package:flutter/material.dart';
 import 'package:foodiez/user/viewmodels/request_order_provider.dart';
-import 'package:intl/intl.dart';
+
 import 'package:provider/provider.dart';
 
 import '../../core/constants/my_texts.dart';
@@ -40,9 +39,9 @@ class _PreviousOrdersState extends State<PreviousOrders> {
                   width: 12,
                   height: 250,
                   child: ListView.builder(
-                    itemCount: item['foodList'].length,
+                    itemCount: provider.previousOrders.length,
                     itemBuilder: (context, index) {
-                      return Text(item['foodList'][index]['name'].toString());
+                      return Text(item.foodList[index].toString());
                     },
                   ),
                 ),
@@ -50,9 +49,9 @@ class _PreviousOrdersState extends State<PreviousOrders> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("Address: ${item['address'] ?? 'No Address'}"),
+                    Text("Address: ${item.address ?? 'No Address'}"),
                     Text(
-                      "Order Date: ${formatDate(provider.previousOrders[index]['orderDate'])}",
+                      "Order Date: ${formatDate(provider.previousOrders[index].orderDate)}",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -63,7 +62,7 @@ class _PreviousOrdersState extends State<PreviousOrders> {
 
                   ],
                 ),
-                trailing: Text("Total: \$${item['total'] ?? '0'}"),
+                trailing: Text("Total: \$${item.total ?? '0'}"),
               ),
             );
           },

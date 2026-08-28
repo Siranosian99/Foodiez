@@ -8,10 +8,13 @@ import 'getToken.dart';
 
 class RequestOrderProvider  extends ChangeNotifier {
   final RequestOrderRepository repository;
-  RequestOrderProvider(this.repository);
+  RequestOrderProvider(this.repository) {
+    fetchOrdersWithId();
+  }
   List<RequestModel> orders = [];
-  List<Map<String, dynamic>> previousOrders=[];
+  List<RequestModel> previousOrders=[];
   bool isLoading=false;
+
   Future<void> requestOrder(
       String comment,
       String totalPrice,
@@ -47,7 +50,7 @@ try {
     notifyListeners();
     return orders;
   }
-  Future<List<Map<String, dynamic>>> fetchOrdersWithId()async{
+  Future<List<RequestModel>> fetchOrdersWithId()async{
    previousOrders= await repository.fetchOrdersWithId();
    notifyListeners();
    return previousOrders;
