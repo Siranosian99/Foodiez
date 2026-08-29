@@ -94,18 +94,14 @@ class NotificationHandler {
   static Future<void> _sendAutomaticNotification(RemoteMessage message) async {
     // Ensure the FCM token is available
     String? token = GetToken.token;
-    if (token != null) {
-      try {
-        await NotificationService.sendNotification(
-          token,
-          message.notification?.title ?? "Forwarded Message",
-          message.notification?.body ?? "You have a new forwarded notification!",
-        );
-      } catch (error) {
-        print("Error sending notification: $error");
-      }
-    } else {
-      print("FCM Token is not available.");
+    try {
+      await NotificationService.sendNotification(
+        token,
+        message.notification?.title ?? "Forwarded Message",
+        message.notification?.body ?? "You have a new forwarded notification!",
+      );
+    } catch (error) {
+      print("Error sending notification: $error");
     }
   }
 }

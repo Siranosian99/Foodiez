@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:133206098111:android:91477eac97bccc2379460a",
+        "mobilesdk_app_id": "1:133206098111:android:7047c195530c171379460a",
         "android_client_info": {
-          "package_name": "com.example.delivery"
+          "package_name": "com.example.foodiez"
         }
       },
       "oauth_client": [],

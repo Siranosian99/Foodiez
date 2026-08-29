@@ -39,9 +39,9 @@ class _PreviousOrdersState extends State<PreviousOrders> {
                   width: 12,
                   height: 250,
                   child: ListView.builder(
-                    itemCount: provider.previousOrders.length,
+                    itemCount: item.foodList.length,
                     itemBuilder: (context, index) {
-                      return Text(item.foodList[index].toString());
+                      return Text(item.foodList[index].name.toString());
                     },
                   ),
                 ),
@@ -49,9 +49,9 @@ class _PreviousOrdersState extends State<PreviousOrders> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("Address: ${item.address ?? 'No Address'}"),
+                    Text("Address: ${item.address  }"),
                     Text(
-                      "Order Date: ${formatDate(provider.previousOrders[index].orderDate)}",
+                      "Order Date: ${formatDate(item.orderDate)}",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -62,7 +62,7 @@ class _PreviousOrdersState extends State<PreviousOrders> {
 
                   ],
                 ),
-                trailing: Text("Total: \$${item.total ?? '0'}"),
+                trailing: Text("Total: \$${item.total}"),
               ),
             );
           },

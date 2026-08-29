@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
@@ -26,6 +27,7 @@ import 'package:foodiez/user/views/login_screen.dart';
 import 'package:foodiez/user/viewmodels/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'admin/views/orders_screen.dart';
 import 'admin/views/panel_menu.dart';
 import 'app_route.dart';
 import 'core/map/map_layer.dart';
@@ -40,7 +42,7 @@ void main() async {
   await Firebase.initializeApp(
       options: const FirebaseOptions(
           apiKey: "AIzaSyDLSn2yiRCSBbcicIuQFhPH1iz6Hu888q0",
-          appId: "1:133206098111:android:91477eac97bccc2379460a",
+          appId: "1:133206098111:android:7047c195530c171379460a",
           messagingSenderId: "133206098111",
           projectId: "fooddel99"));
   await NotificationHandler.initialize();
@@ -89,7 +91,7 @@ class Foodiez extends StatelessWidget {
         textTheme: GoogleFonts.poppinsTextTheme(),
       ),
       debugShowCheckedModeBanner: false,
-      home: LoginSignup(),
+      home: OrderScreen(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }
