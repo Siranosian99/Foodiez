@@ -20,8 +20,6 @@ class OrderCard extends StatefulWidget {
 }
 
 class _OrderCardState extends State<OrderCard> with TimerMixin {
-
-
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -55,12 +53,22 @@ class _OrderCardState extends State<OrderCard> with TimerMixin {
               children: [
                 IconButton(
                     onPressed: () async {
-                      context.read<ServiceProvider>().toggleIsReady(widget.order.orderId);
-                      await NotificationService.sendNotification(
-                      "ya29.c.c0AZ4bNpYOuBWZwTenicEP3eN8nS1Cfc_OMazXoCOKy8bsOWPUrG7W9pBKZGn4HDxUtACQcOwt1UaRx8EgW6g9--YP2NFVsjGsrZfXv5FeCPv9Oikqpoi7uRlE_hu1p8x5szpJWU0k-atRYSJ1h3WL-ypy7-dVsb-yyw4TPL2S-6P2EJRbrNcbxvABicVuTNN2KJC5u4nIJFo3qs3NQwXuO_C9BEYbPUX6Bl5kBWI9FsYL0xxodNC54kbxX9R-g4qzTz3w1YFwIOVtZ4hUYL0Td7ipUPQjm8n0XSpA_g3PC1ark-C64xdr4ZeWTpyCZWIlVvAKGlR3ED0PP2WdTjhmyPRR9i4dnUOoKngEd2LFyzowb-SsDEwdbQOCro8T388Ap_tlvfmsgJcQ2gk7h3IpjohuBS447uoj3fSfrwp3ez8Iczc3z_XO1hBuQ9geuQ63jf_sv8tu4UycqyaunvWSS4X7bZ75l3cgQ5UsUipw_cU8mIM5jWnOFR2VwgOlY_Fh-sZm-zI78nqkhu_lu1h7VemFB79liYYtjciit8hMZ4xeOJO6tu2Rnow5bQ4V86b2QhWS9erW34jMoMmlvoM-JBUFYho3SBUsa9hX0X9ayzl6mb5VFOlYSF4W04FwfBX7iz59d3eS6y9k63Uanorq0a-Rki20b_Is_sqhRfzI9XktyiIIeqreJI3rdb28_FuxM6ZVrI3vJkU27I-rpB_6v_Re8mqpwjI8kbO7wkfc1kjmZh86Rnf76J5n4u5cuu5vYl2Scw6cfYfxb8wB1yybW8vcozi2inWosgoUxmk7lhZolZqRQIVcXBg5ZZ55lsxdcz03oa-yWXVlqQdV_X4x5W-VIqw9lh-u6g66zQ0qZqpgitIab3h25zcc2o5n3cZahZzUiqQs3kMJwm3yW8ZkpIt_ovoi0kwXO9VnB-OweQ87pX5Zk31dI67yxU8up6SJXS99RduSmjfIQto-Bec1ZzinWx7",
-                        "Hello Again ${widget.order.orderId} Order is Ready",
-                        "Your order is On the way with Courier DIKO!",
-                      );
+                      context
+                          .read<ServiceProvider>()
+                          .toggleIsReady(widget.order.orderId);
+                      final data = await context
+                          .read<ServiceProvider>()
+                          .getUserDocId(widget.order.orderId);
+                      if(!context.mounted) return;
+                      final tokens=await context.read<ServiceProvider>().getUserTokens(data ?? '');
+                      for(var token in tokens!){
+                        await NotificationService.sendNotification(
+                          token,
+                          "Hello Again ${widget.order.orderId} Order is Ready",
+                          "Your order is On the way with Courier DIKO!",
+                        );
+                      }
+
                     },
                     icon: FaIcon(
                       FontAwesomeIcons.check,

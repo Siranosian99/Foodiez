@@ -1,5 +1,8 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:foodiez/user/views/login_screen.dart';
 
 import '../../core/constants/route_names.dart';
 import '../../user/views/catagories.dart';
@@ -18,15 +21,28 @@ Future<void> loginAccount(
 
     // Check if the user's email is verified
     if (!userCredential.user!.emailVerified) {
+      if(!ctx.mounted) return;
       ScaffoldMessenger.of(ctx).showSnackBar(
         SnackBar(content: Text('Verify Email')),
       );
     } else {
+      if(!ctx.mounted) return;
       Navigator.push(
           ctx,
           MaterialPageRoute(
-            builder: (ctx) => const Categories(),
+            builder: (ctx) => const LoginSignup(),
           ));
+      final user = FirebaseAuth.instance.currentUser;
+      final token = await FirebaseMessaging.instance.getToken();
+
+      if (token == null) return;
+
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user?.uid)
+          .set({
+        'uToken': FieldValue.arrayUnion([token]),
+      }, SetOptions(merge: true));
       print('Login successful!');
     }
   } on FirebaseAuthException catch (e) {
@@ -42,6 +58,7 @@ Future<void> loginAccount(
 
 Future<void> signOut(BuildContext context) async {
   await FirebaseServices.auth.signOut();
+  if(!context.mounted) return;
   Navigator.pushReplacementNamed(
       context, RouteNames.login); // Navigate to login screen
 }
