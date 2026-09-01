@@ -87,8 +87,12 @@ class AppRouter {
           settings: settings,
         );
       case RouteNames.onlinePayment:
+        final amount = settings.arguments as int;
+
         return MaterialPageRoute(
-          builder: (_) => OnlinePaymentScreen(),
+          builder: (_) => OnlinePaymentScreen(
+            amount: amount,
+          ),
           settings: settings,
         );
     }

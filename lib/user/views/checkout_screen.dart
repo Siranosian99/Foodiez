@@ -242,7 +242,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                           amount);
                     } else if (selectedMethod == PaymentsMethod.Card) {
                       await Navigator.pushNamed(
-                          context, RouteNames.onlinePayment);
+                          context, RouteNames.onlinePayment,  arguments: providerFood.totalPrice,);
                       // await providerFood.clearCart();
                       // navigateAndShowSuccessMessage();
                     }

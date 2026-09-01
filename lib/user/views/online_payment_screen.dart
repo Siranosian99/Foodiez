@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:foodiez/core/payment_manager/stripe_manager.dart';
 
 import '../../core/constants/my_texts.dart';
 
 class OnlinePaymentScreen extends StatelessWidget {
-  const OnlinePaymentScreen({super.key});
+  int amount;
+   OnlinePaymentScreen({super.key,required this.amount});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,12 @@ class OnlinePaymentScreen extends StatelessWidget {
                 width: 220,
                 height: 55,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    final orderId =
+                        'ORDER_${DateTime.now().millisecondsSinceEpoch}';
+                   await  PaymentManager().paymentOpen('2',amount);
+                   await PaymentManager().checkPayment('2');
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.amber,
                     foregroundColor: Colors.black,
