@@ -35,4 +35,5 @@ class MyTexts {
   static const String foodData = "All Foods Data";
   static const String enterEmailF= "Enter your email address and we will send you a link to reset your password.";
   static const String backToLogin="Back to Login";
+  static const String onlinePayment="Online Payment 💰";
 }

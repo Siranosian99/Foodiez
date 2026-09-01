@@ -25,6 +25,7 @@ import 'package:foodiez/user/viewmodels/request_order_provider.dart';
 import 'package:foodiez/user/viewmodels/service_provider.dart';
 import 'package:foodiez/user/views/login_screen.dart';
 import 'package:foodiez/user/viewmodels/provider.dart';
+import 'package:foodiez/user/views/online_payment_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'admin/views/orders_screen.dart';
@@ -37,8 +38,8 @@ import 'firebase/category_crud/category_crud.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await LocalStorageService.init();
-  Stripe.publishableKey =
-      "pk_test_51QmTL1RvSQrfUFCzuvjt3P6wgpETmCWSW37puuQjisjb5bPrC9wJX57nPrvnh7JisTEe4jh8FlM672fFwTWwVPpD00QcKbitE0";
+  // Stripe.publishableKey =
+  //     "pk_test_51QmTL1RvSQrfUFCzuvjt3P6wgpETmCWSW37puuQjisjb5bPrC9wJX57nPrvnh7JisTEe4jh8FlM672fFwTWwVPpD00QcKbitE0";
   await Firebase.initializeApp(
       options: const FirebaseOptions(
           apiKey: "AIzaSyDLSn2yiRCSBbcicIuQFhPH1iz6Hu888q0",
@@ -91,7 +92,7 @@ class Foodiez extends StatelessWidget {
         textTheme: GoogleFonts.poppinsTextTheme(),
       ),
       debugShowCheckedModeBanner: false,
-      home: OrderScreen(),
+      home: LoginSignup(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }

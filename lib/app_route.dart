@@ -9,6 +9,7 @@ import 'package:foodiez/user/views/forget_password.dart';
 import 'package:foodiez/user/views/inside_catagories.dart';
 import 'package:foodiez/user/views/bascket.dart';
 import 'package:foodiez/user/views/login_screen.dart';
+import 'package:foodiez/user/views/online_payment_screen.dart';
 import 'package:foodiez/user/views/signUp_screen.dart';
 import 'admin/views/fetched_inside_foods.dart';
 import 'core/constants/route_names.dart';
@@ -83,6 +84,11 @@ class AppRouter {
       case RouteNames.resetPassword:
         return MaterialPageRoute(
           builder: (_) => ForgotPasswordScreen(),
+          settings: settings,
+        );
+      case RouteNames.onlinePayment:
+        return MaterialPageRoute(
+          builder: (_) => OnlinePaymentScreen(),
           settings: settings,
         );
     }

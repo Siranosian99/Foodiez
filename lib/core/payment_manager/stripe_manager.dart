@@ -1,96 +1,43 @@
 import 'dart:convert';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:foodiez/models/food_model.dart';
 import 'package:foodiez/user/viewmodels/request_order_provider.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
-
+import 'package:url_launcher/url_launcher.dart';
 
 class PaymentManager {
-  Map<String, dynamic>? paymentIntent;
+  final Dio dio = Dio();
 
-  Future<void> makePayment(String amount, BuildContext context,String comment,String totalPrice,List<FoodModel> orderedFoodList,String name,String address,bool isReady,int status) async {
-    try {
-      // Create payment intent data
-      paymentIntent = await createPaymentIntent(amount, 'AMD');
-      // initialise the payment sheet setup
-      await Stripe.instance.initPaymentSheet(
-        paymentSheetParameters: SetupPaymentSheetParameters(
-          // Client secret key from payment data
-          paymentIntentClientSecret: paymentIntent!['client_secret'],
-          googlePay: const PaymentSheetGooglePay(
-              // Currency and country code is accourding to India
-              testEnv: true,
-              currencyCode: "AMD",
-              merchantCountryCode: "IN"),
-          // Merchant Name
-          merchantDisplayName: 'Flutterwings',
-          // return URl if you want to add
-          // returnURL: 'flutterstripe://redirect',
-        ),
-      );
-      // Display payment sheet
-      displayPaymentSheet(context,comment,totalPrice.toString(),orderedFoodList, name, address,isReady,status);
-    } catch (e) {
-      print("exception $e");
-
-      if (e is StripeConfigException) {
-        print("Stripe exception ${e.message}");
-      } else {
-        print("exception $e");
-      }
-    }
-  }
-
-  displayPaymentSheet(BuildContext context,String comment,String totalPrice,List<FoodModel> orderedFoodList,String name,String address,bool isReady,int status) async {
-    try {
-      // "Display payment sheet";
-      await Stripe.instance.presentPaymentSheet();
-      // Show when payment is done
-      // Displaying snackbar for it
-      if(!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Paid successfully")),
-      );
-      context.read<RequestOrderProvider>().requestOrder(comment,totalPrice.toString(),orderedFoodList,name, address,isReady,status,12);
-      paymentIntent = null;
-    } on StripeException catch (e) {
-      // If any error comes during payment
-      // so payment will be cancelled
-      print('Error: $e');
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text(" Payment Cancelled")),
-      );
-    } catch (e) {
-      print("Error in displaying");
-      print('$e');
-    }
-  }
-
-  createPaymentIntent(String amount, String currency) async {
-    try {
-      Map<String, dynamic> body = {
-        'amount': ((int.parse(amount)) * 100).toString(),
-        'currency': currency,
-        'payment_method_types[]': 'card',
-      };
-      var secretKey =
-          "sk_test_51QmTL1RvSQrfUFCzzIFRjAesfhlgV26BmFNp0WkLnz3zjp4G7NCOsiPwENw3RPOLCx7df78ZyuqtDHuE8CO857FY00t7WEoscG";
-      var response = await http.post(
-        Uri.parse('https://api.stripe.com/v1/payment_intents'),
+  Future<dynamic> paymentOpen() async {
+    final response = await dio.post(
+      'https://paynet.am/api/v1/payments',
+      options: Options(
         headers: {
-          'Authorization': 'Bearer $secretKey',
-          'Content-Type': 'application/x-www-form-urlencoded'
+          'X-Paynet-Key':
+              'sk_test_c24ac0ead85c986ad767e012b63ceafa2744deb4b87ddbc2',
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
         },
-        body: body,
-      );
-      print('Payment Intent Body: ${response.body.toString()}');
-      return jsonDecode(response.body.toString());
-    } catch (err) {
-      print('Error charging user: ${err.toString()}');
+      ),
+      data: {
+        'amount': 12000,
+        'order_id': 'ORDER_123',
+        'return_url': 'https://example.com/success',
+      },
+    );
+
+    final checkoutUrl = response.data['checkout_url'];
+    await launchUrl(checkoutUrl);
+    return checkoutUrl;
+  }
+
+  Future<void> _launchInBrowserView(Uri url) async {
+    if (!await launchUrl(url, mode: LaunchMode.inAppBrowserView)) {
+      throw Exception('Could not launch $url');
     }
   }
 }

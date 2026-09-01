@@ -12,4 +12,5 @@ class RouteNames {
   static const adminCategory="FetchedCatagories";
   static const adminInsideCategory="FetchedInsideCategories";
   static const resetPassword="ForgotPasswordScreen";
+  static const onlinePayment="OnlinePaymentScreen";
 }

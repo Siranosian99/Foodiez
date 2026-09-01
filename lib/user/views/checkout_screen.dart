@@ -77,7 +77,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
         centerTitle: true,
       ),
       body: Form(
-        key:formKey ,
+        key: formKey,
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
@@ -107,6 +107,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                 onChanged: (PaymentsMethod? value) {
                   setState(() {
                     selectedMethod = value;
+                    // selectedMethod == PaymentsMethod.Card ? cashChecker== false : cashChecker ==true;
+
                     if (selectedMethod == PaymentsMethod.Card) {
                       cashChecker = false;
                     } else if (selectedMethod == PaymentsMethod.Cash) {
@@ -139,12 +141,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
               ),
               const SizedBox(height: 8),
               TextFormField(
-                validator: (value){
-                   if (value == null || value.isEmpty) {
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
                     return 'Enter Location!!!';
                   }
-                   return null;
-
+                  return null;
                 },
                 controller: location,
                 readOnly: true,
@@ -174,23 +175,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                 children: [
                   Expanded(
                     child: TextFormField(
-                      validator:cashChecker? (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Enter amount';
-                        }
+                      validator: cashChecker
+                          ? (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Enter amount';
+                              }
 
-                        final amount = int.tryParse(value);
+                              final amount = int.tryParse(value);
 
-                        if (amount == null) {
-                          return 'Enter a valid amount';
-                        }
+                              if (amount == null) {
+                                return 'Enter a valid amount';
+                              }
 
-                        if (amount < providerFood.totalPrice) {
-                          return 'Check the amount again to pay!!!';
-                        }
+                              if (amount < providerFood.totalPrice) {
+                                return 'Check the amount again to pay!!!';
+                              }
 
-                        return null;
-                      } :null,
+                              return null;
+                            }
+                          : null,
                       controller: amountPay,
                       readOnly: cashChecker ? false : true,
                       keyboardType: TextInputType.number,
@@ -214,17 +217,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () async {
-                    int? amount=int.tryParse(amountPay.text);
+                    final providerUserAuth = context.read<UserAuthProvider>();
+                    int? amount = int.tryParse(amountPay.text);
                     if (!formKey.currentState!.validate()) {
                       return;
                     }
-                    final providerUserAuth = context.read<UserAuthProvider>();
-                    if (selectedAddress.isEmpty ||
-                        selectedMethod == null ||
-                        (amount! < providerFood.totalPrice)) {
-                      return;
-                    }
+                    // if (selectedAddress.isEmpty ||
+                    //     selectedMethod == null ||
+                    //     (amount< providerFood.totalPrice)) {
+                    //   return;
+                    // }
                     if (selectedMethod == PaymentsMethod.Cash) {
+                      if (amount == null) {
+                        return;
+                      }
                       await requestOrderProvider.requestOrder(
                           comment.text,
                           providerFood.totalPrice.toString(),
@@ -235,19 +241,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                           widget.status ?? 0,
                           amount);
                     } else if (selectedMethod == PaymentsMethod.Card) {
-                      await paymentManager.makePayment(
-                          providerFood.totalPrice.toString(),
-                          context,
-                          comment.text,
-                          providerFood.totalPrice.toString(),
-                          providerFood.foodItems,
-                          providerUserAuth.user_name,
-                          selectedAddress,
-                          widget.isReady ?? false,
-                          widget.status ?? 0);
+                      await Navigator.pushNamed(
+                          context, RouteNames.onlinePayment);
+                      // await providerFood.clearCart();
+                      // navigateAndShowSuccessMessage();
                     }
-                    await providerFood.clearCart();
-                    navigateAndShowSuccessMessage();
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.black,
@@ -280,3 +278,58 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
     );
   }
 }
+//  SizedBox(
+//                 width: double.infinity,
+//                 child: ElevatedButton(
+//                   onPressed: () async {
+//                     int? amount=int.tryParse(amountPay.text);
+//                     if (!formKey.currentState!.validate()) {
+//                       return;
+//                     }
+//                     final providerUserAuth = context.read<UserAuthProvider>();
+//                     if (selectedAddress.isEmpty ||
+//                         selectedMethod == null ||
+//                         (amount! < providerFood.totalPrice)) {
+//                       return;
+//                     }
+//                     if (selectedMethod == PaymentsMethod.Cash) {
+//                       await requestOrderProvider.requestOrder(
+//                           comment.text,
+//                           providerFood.totalPrice.toString(),
+//                           providerFood.foodItems,
+//                           providerUserAuth.user_name,
+//                           selectedAddress,
+//                           widget.isReady ?? false,
+//                           widget.status ?? 0,
+//                           amount);
+//                     } else if (selectedMethod == PaymentsMethod.Card) {
+//                       print("fuck");
+//                      await Navigator.pushNamed(
+//                           context, RouteNames.onlinePayment);
+//                     // await providerFood.clearCart();
+//                     // navigateAndShowSuccessMessage();
+//                   }},
+//                   style: ElevatedButton.styleFrom(
+//                     backgroundColor: Colors.black,
+//                     foregroundColor: Colors.yellow,
+//                     padding: const EdgeInsets.symmetric(
+//                       vertical: 16,
+//                       horizontal: 24,
+//                     ),
+//                     elevation: 4,
+//                     shadowColor: Colors.yellow.withOpacity(0.3),
+//                     shape: RoundedRectangleBorder(
+//                       borderRadius: BorderRadius.circular(14),
+//                     ),
+//                   ),
+//                   child: requestOrderProvider.isLoading
+//                       ? const SizedBox(
+//                           width: 22,
+//                           height: 22,
+//                           child: CircularProgressIndicator(
+//                             strokeWidth: 2,
+//                           ),
+//                         )
+//                       : const Text("Confirm"),
+//                 ),
+//               ),

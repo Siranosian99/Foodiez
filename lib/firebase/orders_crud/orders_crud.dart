@@ -125,8 +125,7 @@ class OrdersCrud {
 
   Future<List<RequestModel>> fetchDataByUid() async {
     try {
-      List<RequestModel> ord=[];
-      User? user = FirebaseAuth.instance.currentUser;
+
       if (user == null) {
         print("No user is logged in.");
         return [];
@@ -134,19 +133,12 @@ class OrdersCrud {
 
       final snapshot = await FirebaseFirestore.instance
           .collection('Request')
-          .where('uid', isEqualTo: user.uid)
+          .where('uid', isEqualTo: user?.uid)
           .get();
-
-
       final data = snapshot.docs.map((doc) {
         return RequestModel.fromJson(doc.data());
       }).toList();
-
-
-
        return data;
-
-
     } catch (e) {
       print("Error fetching data: $e");
     return [];

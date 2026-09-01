@@ -10,15 +10,29 @@ class RequestOrderProvider extends ChangeNotifier {
   final RequestOrderRepository repository;
 
   RequestOrderProvider(this.repository) {
-    fetchOrdersWithId();
+    _loadPreviousOrders();
   }
 
   List<RequestModel> orders = [];
   List<RequestModel> previousOrders = [];
   bool isLoading = false;
 
-  Future<void> requestOrder(
-      String comment,
+  Future<void> _loadPreviousOrders() async {
+    try {
+      isLoading = true;
+      notifyListeners();
+      previousOrders = await fetchOrdersWithId();
+    }
+    catch(e) {
+      print('cant get previous orders sorry....');
+    }
+    finally{
+      isLoading=false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> requestOrder(String comment,
       String totalPrice,
       List<FoodModel> orderedFoodList,
       String name,
@@ -29,13 +43,24 @@ class RequestOrderProvider extends ChangeNotifier {
     isLoading = true;
     notifyListeners();
     try {
-      await repository.requestOrder(comment, totalPrice, orderedFoodList, name,
-          address, isReady, status, amountPay);
-      await NotificationService.sendNotification(
-        GetToken.token,
-        "Your New Order is Confirmed",
-        "Hello $name, your order of $totalPrice֏ has been confirmed!",
-      );
+      await repository.requestOrder(
+          comment,
+          totalPrice,
+          orderedFoodList,
+          name,
+          address,
+          isReady,
+          status,
+          amountPay);
+     try{
+       await NotificationService.sendNotification(
+         GetToken.token,
+         "Your New Order is Confirmed",
+         "Hello $name, your order of $totalPrice֏ has been confirmed!",
+       );
+     }catch(e){
+       print("error sendding notification");
+     }
     } finally {
       isLoading = false;
       notifyListeners();

@@ -18,8 +18,6 @@ class ServiceProvider extends ChangeNotifier {
     return await repository.getUserDocId(orderId);
   }
   Future<List<String>?> getUserTokens(String userId) async {
-    final data= await repository.getUserTokens(userId);
-    print("----------------------------------$data");
-    return data;
+    return await repository.getUserTokens(userId);
   }
 }
