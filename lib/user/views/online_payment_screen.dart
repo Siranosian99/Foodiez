@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foodiez/core/payment_manager/stripe_manager.dart';
 import 'package:foodiez/models/food_model.dart';
+import 'package:googleapis/admob/v1.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/my_texts.dart';
@@ -10,12 +11,11 @@ import '../viewmodels/provider.dart';
 import '../viewmodels/request_order_provider.dart';
 
 class OnlinePaymentScreen extends StatefulWidget {
-
   final String totalAmount;
   final int amount;
   final String comment;
   final int status;
-   final List<FoodModel> foodItems;
+  final List<FoodModel> foodItems;
   final String userName;
   final bool isReady;
   final String selectedAddress;
@@ -36,20 +36,97 @@ class OnlinePaymentScreen extends StatefulWidget {
   State<OnlinePaymentScreen> createState() => _OnlinePaymentScreenState();
 }
 
-class _OnlinePaymentScreenState extends State<OnlinePaymentScreen>with NavigatorMixin {
-  final PaymentManager _paymentManager=PaymentManager();
+class _OnlinePaymentScreenState extends State<OnlinePaymentScreen>
+    with NavigatorMixin, WidgetsBindingObserver {
+  late final orderId;
+  bool paymentStart = false;
+  final PaymentManager _paymentManager = PaymentManager();
+
   void navigateAndShowSuccessMessage() {
     navigateTo(RouteNames.login);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Order confirmed successfully!')),
     );
   }
+
+  @override
+  void initState() {
+    super.initState();
+    orderId = 'ORDER_${DateTime.now().millisecondsSinceEpoch}';
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if (state == AppLifecycleState.resumed && paymentStart) {
+      _checkPayment();
+    }
+  }
+
+  Future<void> _startPayment() async {
+    try {
+      paymentStart = true;
+      final opened = await _paymentManager.paymentOpen(orderId, widget.amount);
+      if (!opened) {
+        paymentStart = false;
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Could not open payment page'),
+          ),
+        );
+      }
+    } catch (e) {
+      paymentStart = false;
+      return;
+    }
+  }
+
+  Future<void> _checkPayment() async {
+    try {
+      final requestOrderProvider = context.read<RequestOrderProvider>();
+      final providerFood = context.read<FoodProvider>();
+      final success = await _paymentManager.checkPayment(orderId);
+      if (!success) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Payment was not completed'),
+          ),
+        );
+        return;
+      }
+      if (success) {
+        await requestOrderProvider.requestOrder(
+            widget.totalAmount,
+            widget.comment,
+            widget.foodItems,
+            widget.userName,
+            widget.selectedAddress,
+            widget.isReady,
+            widget.status,
+            widget.amount);
+        await providerFood.clearCart();
+        paymentStart = false;
+        if (!mounted) return;
+        navigateAndShowSuccessMessage();
+      }
+    } catch (e) {
+      print("error checkPayment $e");
+      paymentStart = false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final requestOrderProvider = context.watch<RequestOrderProvider>();
-    final providerFood = context.watch<FoodProvider>();
-    final orderId =
-        'ORDER_${DateTime.now().millisecondsSinceEpoch}';
     return Scaffold(
         appBar: AppBar(
           title: Row(
@@ -82,23 +159,7 @@ class _OnlinePaymentScreenState extends State<OnlinePaymentScreen>with Navigator
                 height: 55,
                 child: ElevatedButton(
                   onPressed: () async {
-
-                   await  _paymentManager.paymentOpen(orderId,widget.amount);
-                   await _paymentManager.checkPayment(orderId);
-                   final data = await _paymentManager.checkPayment(orderId);
-                   if(data == 'completed' ){
-                     await requestOrderProvider.requestOrder(
-                         widget.totalAmount,
-                         widget.comment,
-                         widget.foodItems,
-                         widget.userName,
-                         widget.selectedAddress,
-                         widget.isReady,
-                         widget.status ,
-                         widget.amount);
-                   }
-                    await providerFood.clearCart();
-                    navigateAndShowSuccessMessage();
+                    await _startPayment();
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.amber,

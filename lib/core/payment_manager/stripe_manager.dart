@@ -7,37 +7,39 @@ import 'package:url_launcher/url_launcher.dart';
 class PaymentManager {
   final Dio dio = Dio();
   final apiKey='sk_test_c24ac0ead85c986ad767e012b63ceafa2744deb4b87ddbc2';
-  Future<dynamic> paymentOpen(String orderId,int amount) async {
-    final response = await dio.post(
-      'https://paynet.am/api/v1/payments',
-      options: Options(
-        headers: {
-          'X-Paynet-Key':
-          apiKey,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-      ),
-      data: {
-        'amount': amount,
-        'order_id': orderId,
-        'return_url': 'https://example.com/success',
+  Future<bool> paymentOpen(String orderId,int amount) async {
+try{
+  final response = await dio.post(
+    'https://paynet.am/api/v1/payments',
+    options: Options(
+      headers: {
+        'X-Paynet-Key':
+        apiKey,
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
       },
-    );
-
-    final checkoutUrl = response.data['checkout_url'];
-    final uri = Uri.parse(checkoutUrl!);
-
-    print("----------------${response.data}");
-    _launchInBrowserView(uri);
-    return checkoutUrl;
+    ),
+    data: {
+      'amount': amount,
+      'order_id': orderId,
+      'return_url': 'https://example.com/success',
+    },
+  );
+  final checkoutUrl = response.data['checkout_url'];
+  final bool opened = await launchUrl(
+    Uri.parse(checkoutUrl),
+    mode: LaunchMode.externalApplication,
+  );
+  print("----------------${response.data}");
+  return opened;
+}
+catch(e){
+  print('PAYNET OPEN ERROR: $e');
+  return false;
+}
   }
 
-  Future<void> _launchInBrowserView(Uri url) async {
-    if (!await launchUrl(url, mode: LaunchMode.inAppBrowserView)) {
-      throw Exception('Could not launch $url');
-    }
-  }
+
   Future<bool> checkPayment(String orderId) async {
     try {
       print('CHECK ORDER ID: $orderId');
