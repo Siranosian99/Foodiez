@@ -3,6 +3,7 @@ import 'package:foodiez/admin/views/fetched_food_data.dart';
 import 'package:foodiez/admin/views/login_screen.dart';
 import 'package:foodiez/admin/views/sign_up_screen.dart';
 import 'package:foodiez/core/map/map_layer.dart';
+import 'package:foodiez/models/food_model.dart';
 import 'package:foodiez/user/views/catagories.dart';
 import 'package:foodiez/user/views/checkout_screen.dart';
 import 'package:foodiez/user/views/forget_password.dart';
@@ -87,14 +88,22 @@ class AppRouter {
           settings: settings,
         );
       case RouteNames.onlinePayment:
-        final amount = settings.arguments as int;
+        final args = settings.arguments as Map<String, dynamic>;
 
         return MaterialPageRoute(
           builder: (_) => OnlinePaymentScreen(
-            amount: amount,
+            totalAmount:  args['totalAmount'] as String,
+            amount: args['amount'] as int,
+            comment: args['comment'] as String,
+            status: args['status'] as int,
+            foodItems: args['foodItems'] as List<FoodModel>,
+            userName: args['userName'] as String,
+            isReady: args['isReady'] as bool,
+            selectedAddress: args['selectedAddress'] as String,
           ),
           settings: settings,
         );
+
     }
     return null;
   }

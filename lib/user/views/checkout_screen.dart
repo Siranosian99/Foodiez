@@ -222,15 +222,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                     if (!formKey.currentState!.validate()) {
                       return;
                     }
-                    // if (selectedAddress.isEmpty ||
-                    //     selectedMethod == null ||
-                    //     (amount< providerFood.totalPrice)) {
-                    //   return;
-                    // }
+                    if (selectedAddress.isEmpty ||
+                        selectedMethod == null ||
+                        (amount! < providerFood.totalPrice)) {
+                      return;
+                    }
                     if (selectedMethod == PaymentsMethod.Cash) {
-                      if (amount == null) {
-                        return;
-                      }
                       await requestOrderProvider.requestOrder(
                           comment.text,
                           providerFood.totalPrice.toString(),
@@ -240,11 +237,23 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                           widget.isReady ?? false,
                           widget.status ?? 0,
                           amount);
+                      await providerFood.clearCart();
+                      navigateAndShowSuccessMessage();
                     } else if (selectedMethod == PaymentsMethod.Card) {
                       await Navigator.pushNamed(
-                          context, RouteNames.onlinePayment,  arguments: providerFood.totalPrice,);
-                      // await providerFood.clearCart();
-                      // navigateAndShowSuccessMessage();
+                        context,
+                        RouteNames.onlinePayment,
+                        arguments: {
+                          'amount': providerFood.totalPrice.toInt(),
+                          'comment': comment.text,
+                          'status': widget.status ?? 0,
+                          'foodItems': providerFood.foodItems,
+                          'userName': providerUserAuth.user_name,
+                          'isReady': widget.isReady ?? false,
+                          'selectedAddress': selectedAddress,
+                        },
+                      );
+
                     }
                   },
                   style: ElevatedButton.styleFrom(
