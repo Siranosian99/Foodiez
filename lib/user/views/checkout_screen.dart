@@ -218,7 +218,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with NavigatorMixin {
                 child: ElevatedButton(
                   onPressed: () async {
                     final providerUserAuth = context.read<UserAuthProvider>();
-                    int? amount = int.tryParse(amountPay.text);
+                    int? amount = int.tryParse(amountPay.text) ?? 0;
                     if (!formKey.currentState!.validate()) {
                       return;
                     }

@@ -60,7 +60,7 @@ void main() async {
           ChangeNotifierProvider(
             create: (_) => AdminCrudProvider(AdminCrudRepository(AdminCrud())),
           ),
-          ChangeNotifierProvider(
+          ChangeNotifierProvider( 
             create: (_) => UserAuthProvider((UserAuthRepository(UserCrud(),LoginSignUpCrud()))),
           ),
           ChangeNotifierProvider(
